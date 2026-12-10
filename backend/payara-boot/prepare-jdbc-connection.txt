@@ -1,3 +1,4 @@
-create-jdbc-connection-pool --datasourceclassname org.postgresql.ds.PGSimpleDataSource --restype javax.sql.DataSource --property portNumber=${ENV=DB_PORT}:password=${ENV=DB_PASSWORD}:user=${ENV=DB_USER}:serverName=${ENV=DB_HOST}:databaseName=${ENV=DB_NAME}:stringType=unspecified PostgresPool
+create-jdbc-connection-pool --datasourceclassname com.zaxxer.hikari.HikariDataSource --restype javax.sql.DataSource --pooling=false --idletimeout=0 --property password=${ENV=DB_PASSWORD}:poolName=CityspaceHikari:maximumPoolSize=5:minimumIdle=1:connectionTimeout=5000:maxLifetime=1800000 PostgresPool
+set resources.jdbc-connection-pool.PostgresPool.property.jdbcUrl=jdbc:postgresql://${ENV=DB_HOST}:${ENV=DB_PORT}/${ENV=DB_NAME}?user=${ENV=DB_USER}&stringtype=unspecified
 
 create-jdbc-resource --connectionpoolid PostgresPool jdbc/PostgresPool
