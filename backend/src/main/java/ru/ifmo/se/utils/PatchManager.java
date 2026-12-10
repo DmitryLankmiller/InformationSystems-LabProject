@@ -1,5 +1,6 @@
 package ru.ifmo.se.utils;
 
+import java.beans.PropertyDescriptor;
 import java.lang.reflect.Field;
 import java.util.HashSet;
 import java.util.Set;
@@ -27,16 +28,14 @@ public class PatchManager {
                             String targetFieldName = fieldName.replace("annulate", "");
                             targetFieldName = Character.toLowerCase(targetFieldName.charAt(0)) +
                                 (targetFieldName.length() > 1 ? targetFieldName.substring(1) : "");
-                            Field targetField = targetClass.getDeclaredField(targetFieldName);
-                            targetField.setAccessible(true);
-                            targetField.set(target, null);
+                            new PropertyDescriptor(targetFieldName, targetClass)
+                                .getWriteMethod().invoke(target, (Object) null);
                             annulatedFields.add(targetFieldName);
                         }
                     } else {
                         if (!annulatedFields.contains(fieldName)) {
-                            Field targetField = targetClass.getDeclaredField(fieldName);
-                            targetField.setAccessible(true);
-                            targetField.set(target, value);
+                            new PropertyDescriptor(fieldName, targetClass)
+                                .getWriteMethod().invoke(target, value);
                         }
                     }
                 }
