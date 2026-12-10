@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
+import ru.ifmo.se.cache.LogL2Cache;
 import ru.ifmo.se.model.City;
 
 @ApplicationScoped
@@ -16,6 +17,7 @@ public class CitySearchRepository {
     @PersistenceContext
     private EntityManager em;
 
+    @LogL2Cache
     public Optional<City> findById(long id) {
         return Optional.ofNullable(em.find(City.class, id));
     }
