@@ -14,6 +14,7 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <hibernate.version>7.2.0.Final</hibernate.version>
+        <infinispan.version>16.2.3</infinispan.version>
     </properties>
 
     <dependencies>
@@ -57,6 +58,13 @@
             <groupId>org.hibernate.orm</groupId>
             <artifactId>hibernate-scan-jandex</artifactId>
             <version>${hibernate.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.infinispan</groupId>
+            <artifactId>infinispan-hibernate-cache-v66</artifactId>
+            <version>${infinispan.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -117,7 +125,8 @@
                             <goal>copy-dependencies</goal>
                         </goals>
                         <configuration>
-                            <includeArtifactIds>HikariCP,postgresql,slf4j-api,slf4j-simple,hibernate-core,hibernate-models,hibernate-scan-jandex,jandex,byte-buddy,antlr4-runtime,jboss-logging,classmate</includeArtifactIds>
+                            <includeScope>provided</includeScope>
+                            <includeGroupIds>com.zaxxer,org.postgresql,org.slf4j,org.hibernate.orm,org.hibernate.models,io.smallrye,net.bytebuddy,org.antlr,org.jboss.logging,com.fasterxml,org.infinispan,org.infinispan.protostream,com.fasterxml.jackson.core,com.github.ben-manes.caffeine,org.jspecify,io.reactivex.rxjava3,org.reactivestreams,org.jgroups,org.jboss.threads,org.wildfly.common,io.smallrye.common,org.jboss.marshalling</includeGroupIds>
                             <outputDirectory>${project.build.directory}/payara-libs</outputDirectory>
                         </configuration>
                     </execution>

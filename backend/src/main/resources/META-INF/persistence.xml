@@ -8,9 +8,13 @@
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <jta-data-source>jdbc/PostgresPool</jta-data-source>
         <exclude-unlisted-classes>false</exclude-unlisted-classes>
+        <shared-cache-mode>ENABLE_SELECTIVE</shared-cache-mode>
         <properties>
             <property name="hibernate.transaction.jta.platform" value="org.hibernate.engine.transaction.jta.platform.internal.GlassFishJtaPlatform"/>
             <property name="hibernate.connection.handling_mode" value="DELAYED_ACQUISITION_AND_RELEASE_AFTER_TRANSACTION"/>
+            <property name="hibernate.cache.use_second_level_cache" value="true"/>
+            <property name="hibernate.cache.region.factory_class" value="infinispan"/>
+            <property name="hibernate.cache.infinispan.cfg" value="org/infinispan/hibernate/cache/commons/builder/infinispan-configs-local.xml"/>
         </properties>
     </persistence-unit>
 </persistence>

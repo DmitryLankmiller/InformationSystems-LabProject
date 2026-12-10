@@ -68,8 +68,9 @@ public class CityService {
         return city;
     }
 
+    @Transactional
     public City getCityById(long id) {
-        return repository.findById(id).orElseThrow();
+        return searchRepository.findById(id).orElseThrow();
     }
 
     @Transactional

@@ -2,6 +2,7 @@ package ru.ifmo.se.repository.search;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
@@ -14,6 +15,10 @@ public class CitySearchRepository {
 
     @PersistenceContext
     private EntityManager em;
+
+    public Optional<City> findById(long id) {
+        return Optional.ofNullable(em.find(City.class, id));
+    }
 
     public SearchPage<City> search(
         String namePattern,
