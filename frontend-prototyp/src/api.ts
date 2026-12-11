@@ -47,6 +47,7 @@ export interface AuthSession {
 export interface ImportHistory {
 	id: number;
 	fileName: string;
+	fileAvailable: boolean;
 	userLogin: string;
 	importStatus: 'RUNNING' | 'SUCCESS' | 'FAILED';
 	importDate: string;
@@ -112,7 +113,11 @@ const messages: Record<number, string> = {
 	504: 'Сервер не ответил вовремя. Повторите запрос.',
 };
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+async function request<T>(
+	path: string,
+	options: RequestInit = {},
+	readBody?: (response: Response) => Promise<T>,
+): Promise<T> {
 	const timeout = AbortSignal.timeout(15000);
 	const signal = AbortSignal.any([
 		timeout,
@@ -144,8 +149,9 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 				response.status < 500 ? parseErrorDetails(payload) : [],
 			);
 		}
-		if (response.status === 204) return undefined as T;
 		try {
+			if (readBody) return await readBody(response);
+			if (response.status === 204) return undefined as T;
 			return (await response.json()) as T;
 		} catch {
 			if (signal.aborted) signal.throwIfAborted();
@@ -213,6 +219,20 @@ export const api = {
 		request<ImportHistory>(`/import/history/${id}`, {
 			headers: { Authorization: session.authorization }, signal,
 		}),
+	downloadImportFile: (id: number, session: AuthSession, signal: AbortSignal) =>
+		request(
+			`/import/history/${id}/file`,
+			{
+				headers: { Accept: 'text/csv, application/json', Authorization: session.authorization },
+				signal,
+			},
+			(response) => {
+				const mediaType = response.headers.get('content-type')?.split(';')[0];
+				if (mediaType?.trim().toLowerCase() !== 'text/csv')
+					throw new Error('Expected a CSV response');
+				return response.blob();
+			},
+		),
 	importCsv: (file: File, session: AuthSession) => {
 		const body = new FormData();
 		body.append('import_csv', file);

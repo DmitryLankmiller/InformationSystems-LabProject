@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { api, ApiError } from './api';
 import type { AuthSession, ImportHistory } from './api';
@@ -129,10 +129,44 @@ function ImportList({
 		[page, size, session],
 	);
 	const { data, error, checked, refresh } = usePolling(load, onUnauthorized);
+	const download = useRef<AbortController | null>(null);
+	const [downloadingId, setDownloadingId] = useState<number | null>(null);
+	const [downloadError, setDownloadError] = useState<unknown>(null);
+	useEffect(() => () => download.current?.abort(), []);
 	useEffect(() => {
 		if (data && page > Math.max(1, data.totalPages))
 			onPage(Math.max(1, data.totalPages));
 	}, [data, page, onPage]);
+
+	async function downloadCsv({ id, fileName }: ImportHistory) {
+		if (download.current) return;
+		const controller = new AbortController();
+		download.current = controller;
+		setDownloadingId(id);
+		setDownloadError(null);
+		try {
+			const file = await api.downloadImportFile(id, session, controller.signal);
+			if (controller.signal.aborted) return;
+			const url = URL.createObjectURL(file);
+			const link = document.createElement('a');
+			link.href = url;
+			link.download = fileName;
+			document.body.append(link);
+			try {
+				link.click();
+			} finally {
+				link.remove();
+				setTimeout(() => URL.revokeObjectURL(url), 1000);
+			}
+		} catch (error) {
+			if (controller.signal.aborted) return;
+			if (error instanceof ApiError && error.status === 401) onUnauthorized();
+			else setDownloadError(error);
+		} finally {
+			download.current = null;
+			if (!controller.signal.aborted) setDownloadingId(null);
+		}
+	}
 
 	return (
 		<div className="collection">
@@ -159,6 +193,7 @@ function ImportList({
 				</div>
 			</div>
 			<ErrorNotice error={error} retry={refresh} />
+			<ErrorNotice error={downloadError} />
 			{!data && !error && (
 				<div className="loading">
 					<span className="spinner" /> Загружаем историю…
@@ -204,12 +239,25 @@ function ImportList({
 												: '—'}
 										</td>
 										<td>
+										<div className="import-row-actions">
 											<a
 												className="text-button"
 												href={`#imports/${item.id}`}
 												aria-label={`Подробнее об импорте ${item.fileName}`}>
 												Подробнее
 											</a>
+											{item.fileAvailable && (
+												<button
+													type="button"
+													className="text-button"
+													aria-label={`Скачать CSV ${item.fileName}`}
+													aria-busy={downloadingId === item.id}
+													disabled={downloadingId !== null}
+													onClick={() => void downloadCsv(item)}>
+													{downloadingId === item.id ? 'Скачиваем…' : 'Скачать CSV'}
+												</button>
+											)}
+										</div>
 										</td>
 									</tr>
 								))}

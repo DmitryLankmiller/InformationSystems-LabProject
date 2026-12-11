@@ -38,6 +38,7 @@ nav a > b { margin-left: auto; font-size: 14px; font-weight: 500; color: #5c5d65
 .import-file-link:hover { color: var(--accent); text-decoration: underline; }
 .import-table .text-button { text-decoration: none; }
 .import-table .text-button:hover { text-decoration: underline; }
+.import-row-actions { display: flex; align-items: center; gap: 16px; }
 .back-link { margin-bottom: 24px; }
 .back-link svg { transform: rotate(180deg); }
 .import-details { border: 1px solid var(--line); border-radius: 7px; }
