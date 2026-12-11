@@ -6,6 +6,7 @@ import java.util.Set;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
@@ -40,6 +41,7 @@ public class ConstraintViolationMapper implements ExceptionMapper<ConstraintViol
         ErrorDto dto = dtoBuilder.details(detailsList).build();
 
         return Response.status(422)
+            .type(MediaType.APPLICATION_JSON_TYPE)
             .entity(dto)
             .build();
     }

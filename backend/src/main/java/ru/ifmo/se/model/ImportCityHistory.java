@@ -37,6 +37,9 @@ public class ImportCityHistory {
     @Column(name = "file_name")
     private String fileName;
 
+    @Column(name = "object_key")
+    private String objectKey;
+
     @Column(name = "user_login")
     private String userLogin;
 

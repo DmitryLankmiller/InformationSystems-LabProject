@@ -75,6 +75,11 @@ public class ImportHistoryService {
         }
     }
 
+    @Transactional(TxType.REQUIRES_NEW)
+    public void attachFile(int historyId, String objectKey) {
+        getImportHistoryById(historyId).setObjectKey(objectKey);
+    }
+
     @Transactional(value = TxType.REQUIRES_NEW)
     public void markImportHistorySuccess(ImportCityHistory history, int rows) {
         try {

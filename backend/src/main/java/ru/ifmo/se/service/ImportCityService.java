@@ -4,6 +4,7 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.SQLException;
+import java.util.UUID;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -30,12 +31,16 @@ public class ImportCityService {
     private ImportHistoryService historyService;
     @Inject
     private ImportCityExecutor importExecutor;
+    @Inject
+    private ObjectStorageService storage;
 
-    private Runnable importTask(InputStream in, int historyId) {
+    private Runnable importTask(byte[] csv, int historyId) {
         return () -> {
             int rows;
             try {
-                rows = importExecutor.executeImport(in, historyId);
+                String objectKey = uploadFile(csv);
+                historyService.attachFile(historyId, objectKey);
+                rows = importExecutor.executeImport(new ByteArrayInputStream(csv), historyId);
             } catch (RuntimeException e) {
                 markFailed(historyId, e);
                 return;
@@ -49,12 +54,21 @@ public class ImportCityService {
         };
     }
 
+    private String uploadFile(byte[] csv) {
+        String objectKey = "imports/" + UUID.randomUUID() + ".csv";
+        try {
+            storage.upload(objectKey, new ByteArrayInputStream(csv), csv.length, "text/csv");
+        } catch (RuntimeException e) {
+            throw new ImportDataException("Не удалось сохранить CSV в файловом хранилище.", e);
+        }
+        return objectKey;
+    }
+
     @Transactional(value = TxType.REQUIRED)
     public ImportCityHistory acceptImport(InputStream in, String fileName, String userLogin) {
         ImportCityHistory history = historyService.createNewImportHistory(fileName, userLogin);
         try {
-            InputStream copyIn = new ByteArrayInputStream(in.readAllBytes());
-            executor.submit(importTask(copyIn, history.getId()));
+            executor.submit(importTask(in.readAllBytes(), history.getId()));
         } catch (IOException | RejectedExecutionException e) {
             markFailed(history.getId(), e);
             throw new ImportSubmissionException(e);

@@ -15,6 +15,7 @@ services:
       - ./db/create_users.sql:/docker-entrypoint-initdb.d/02-users.sql:ro
       - ./db/create_import_history.sql:/docker-entrypoint-initdb.d/03-import-history.sql:ro
       - ./db/create_functions.sql:/docker-entrypoint-initdb.d/04-functions.sql:ro
+      - ./db/add_import_history_object_key.sql:/docker-entrypoint-initdb.d/05-import-files.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
       interval: 3s
