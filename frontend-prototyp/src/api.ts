@@ -80,10 +80,6 @@ export type UpdateCity = Partial<
 	annulateClimate?: boolean;
 	annulateStandardOfLiving?: boolean;
 };
-export interface Health {
-	status: 'ok' | 'not ok';
-	message?: string | null;
-}
 export class ApiError extends Error {
 	readonly status: number;
 	readonly details: ErrorDetail[];
@@ -297,10 +293,6 @@ export const api = {
 		request<number>(
 			`/cities/manage/calculate-dist-to-biggest?${new URLSearchParams({ x0: String(x), y0: String(y), z0: String(z) })}`,
 		),
-	health: (signal?: AbortSignal) =>
-		request<Health>('/health/check', { signal }),
-	dbHealth: (signal?: AbortSignal) =>
-		request<Health>('/health/db/check', { signal }),
 	governors: async (signal?: AbortSignal) => {
 		const found = new Map<number, Human>();
 		let page = 1;

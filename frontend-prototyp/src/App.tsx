@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { api } from './api';
-import type { AuthSession, City, CityPage, Health } from './api';
+import type { AuthSession, City, CityPage } from './api';
 import { AuthDialog } from './AuthDialog';
 import { CityForm } from './CityForm';
 import { Empty, ErrorNotice, Icon, Modal } from './components';
@@ -12,7 +12,7 @@ import { focusInvalid, parseNumber, positiveId } from './validation';
 import { useFieldValidation } from './useFieldValidation';
 import './App.css';
 
-type Section = 'cities' | 'operations' | 'health' | 'imports';
+type Section = 'cities' | 'operations' | 'imports';
 type ModalState =
 	| { type: 'create' }
 	| { type: 'detail' | 'edit' | 'delete'; city: City }
@@ -25,7 +25,6 @@ const sections: { id: Section; label: string; icon: string }[] = [
 	{ id: 'cities', label: 'Города', icon: 'grid' },
 	{ id: 'operations', label: 'Специальные операции', icon: 'spark' },
 	{ id: 'imports', label: 'Импорты', icon: 'imports' },
-	{ id: 'health', label: 'Состояние системы', icon: 'pulse' },
 ];
 
 function sectionFromHash(): Section {
@@ -141,12 +140,6 @@ function App() {
 	const [deleting, setDeleting] = useState(false);
 	const [saving, setSaving] = useState(false);
 	const [deleteError, setDeleteError] = useState<unknown>(null);
-	const [health, setHealth] = useState<{
-		app?: Health;
-		db?: Health;
-		error?: string;
-		checked?: Date;
-	}>({});
 	const sort = sorts.map((rule) => `${rule.field}:${rule.direction}`).join(',');
 	const query = useMemo(
 		() => ({ page, size, ...filters, sort }),
@@ -215,41 +208,6 @@ function App() {
 			clearInterval(timer);
 		};
 	}, [query, refreshKey]);
-	useEffect(() => {
-		const controller = new AbortController();
-		let pending = false;
-		async function check() {
-			if (pending) return;
-			pending = true;
-			try {
-				const results = await Promise.allSettled([
-					api.health(controller.signal),
-					api.dbHealth(controller.signal),
-				]);
-				if (!controller.signal.aborted)
-					setHealth({
-						app:
-							results[0].status === 'fulfilled' ? results[0].value : undefined,
-						db:
-							results[1].status === 'fulfilled' ? results[1].value : undefined,
-						error: results.some((r) => r.status === 'rejected')
-							? 'Один из сервисов недоступен.'
-							: undefined,
-						checked: new Date(),
-					});
-			} finally {
-				pending = false;
-			}
-		}
-		void check();
-		const timer = setInterval(() => {
-			if (!document.hidden) void check();
-		}, 10000);
-		return () => {
-			controller.abort();
-			clearInterval(timer);
-		};
-	}, [refreshKey]);
 	const detailId = modal?.type === 'detail' ? modal.city.id : null;
 	useEffect(() => {
 		if (detailId === null) return;
@@ -357,9 +315,8 @@ function App() {
 				</a>
 				<div className="workspace">
 					<strong>Информационные системы</strong>
-					<span>Лабораторная работа №2</span>
+					<span>Лабораторная работа №3</span>
 				</div>
-				<span className="nav-caption">Приложение</span>
 				<nav>
 					{sections.map((item) => (
 						<a
@@ -381,7 +338,7 @@ function App() {
 			<div className="main-shell">
 				<header className="account-bar">
 					{session ? <>
-						<span className="account-login"><Icon name="people" size={19} />{session.user.login}</span>
+						<span className="account-login"><Icon name="user" size={19} />{session.user.login}</span>
 						<button className="button secondary" onClick={() => setSession(null)}>Выйти</button>
 					</> : <button className="button secondary" onClick={() => setShowAuth(true)}>Войти</button>}
 				</header>
@@ -391,7 +348,7 @@ function App() {
 							<div className="page-heading">
 								<div>
 									<h1>Города</h1>
-									<p>Справочник городов и связанных с ними данных.</p>
+									<p>Таблица городов</p>
 								</div>
 								<button
 									className="button primary"
@@ -728,13 +685,6 @@ function App() {
 									)
 								)}
 							</div>
-							<div className="below-table">
-								<Icon name="info" size={17} />
-								<span>
-									Нажмите на название, чтобы открыть карточку. Остальные столбцы
-									доступны при прокрутке вправо.
-								</span>
-							</div>
 							<div className="lookup-panel">
 								<div>
 									<Icon name="search" />
@@ -784,63 +734,6 @@ function App() {
 							</div>
 						</>)}
 					{section === 'operations' && <SpecialFunctions onOpen={open} />}
-					{section === 'health' && (
-						<>
-							<div className="page-heading">
-								<div>
-									<h1>Состояние системы</h1>
-									<p>Приложение и база данных.</p>
-								</div>
-								<button className="button secondary" onClick={refresh}>
-									<Icon name="refresh" size={20} />
-									Проверить сейчас
-								</button>
-							</div>
-							<div className="health-grid">
-								{(
-									[
-										{ key: 'app', label: 'Приложение', icon: 'pulse' },
-										{ key: 'db', label: 'База данных', icon: 'grid' },
-									] as const
-								).map((item) => (
-									<article className="health-card" key={item.key}>
-										<span className="operation-icon">
-											<Icon name={item.icon} size={25} />
-										</span>
-										<div>
-											<h2>{item.label}</h2>
-											<p>
-												{item.key === 'app'
-													? 'Сервер отвечает на запросы приложения.'
-													: 'Соединение с базой данных городов.'}
-											</p>
-											{health[item.key]?.status !== 'ok' && health.checked && (
-												<p className="health-error">
-													{item.key === 'db'
-														? 'Не удалось подтвердить соединение с БД.'
-														: 'Не удалось связаться с приложением.'}
-												</p>
-											)}
-										</div>
-										<span
-											className={`badge ${health[item.key]?.status === 'ok' ? 'green' : 'neutral'}`}>
-											{health[item.key]?.status === 'ok'
-												? 'Работает'
-												: health.checked
-													? 'Недоступно'
-													: 'Проверяем…'}
-										</span>
-									</article>
-								))}
-							</div>
-							<p className="footnote">
-								<Icon name="refresh" size={17} />
-								Автоматическая проверка каждые 10 секунд
-								{health.checked &&
-									` · ${health.checked.toLocaleTimeString('ru-RU')}`}
-							</p>
-						</>
-					)}
 				</main>
 				<footer className="app-footer"></footer>
 			</div>

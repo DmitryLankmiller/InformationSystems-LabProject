@@ -28,11 +28,6 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
 				<path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6Z" />
 			</>
 		),
-		pulse: (
-			<>
-				<path d="M2 12h5l3-8 4 16 3-8h5" />
-			</>
-		),
 		plus: <path d="M12 5v14M5 12h14" />,
 		search: (
 			<>
@@ -82,6 +77,12 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
 				<circle cx="12" cy="12" r="9" />
 				<ellipse cx="12" cy="12" rx="4" ry="9" />
 				<path d="M3 12h18" />
+			</>
+		),
+		user: (
+			<>
+				<circle cx="12" cy="7" r="4" />
+				<path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2" />
 			</>
 		),
 		people: (

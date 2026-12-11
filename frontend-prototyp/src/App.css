@@ -4,8 +4,7 @@
 .brand-icon { width: 36px; height: 36px; border-radius: 6px; color: #fff; background: #26272a; display: grid; place-items: center; }
 .workspace { display: flex; flex-direction: column; gap: 6px; padding: 28px 8px 30px; }
 .workspace strong { font-size: 16px; font-weight: 500; line-height: 1.4; }
-.workspace > span, .nav-caption { color: var(--muted); font-size: 14px; }
-.nav-caption { padding: 0 12px 10px; }
+.workspace > span { color: var(--muted); font-size: 14px; }
 nav { display: flex; flex-direction: column; gap: 4px; }
 nav a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; border-radius: 6px; color: #53555c; text-decoration: none; font-size: 16px; }
 nav a:hover { background: #ededef; }
@@ -119,8 +118,6 @@ td.actions-cell > div { display: flex; gap: 4px; }
 .pagination .icon-button { width: 38px; height: 38px; }
 .previous svg { transform: rotate(180deg); }
 .page-index { width: 34px; height: 38px; display: grid; place-items: center; color: #334db6; background: #eef1ff; border-radius: 5px; font-size: 16px; }
-.below-table { display: flex; align-items: flex-start; gap: 8px; margin: 16px 0 0; color: var(--muted); font-size: 14px; }
-.below-table > svg { margin-top: 2px; }
 .lookup-panel { display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 18px 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .lookup-panel > div { display: flex; align-items: center; gap: 10px; color: #666973; }
 .lookup-panel h3 { font-size: 16px; font-weight: 500; color: var(--text); }
@@ -215,13 +212,6 @@ td.actions-cell > div { display: flex; gap: 4px; }
 .result-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 340px; overflow-y: auto; margin-top: 16px; }
 .operation-result .empty { padding: 20px 0; }
 .operation-result .empty-icon { display: none; }
-.footnote { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 14px; margin-top: 24px; }
-.footnote > svg { margin-top: 2px; }
-.health-grid { border-top: 1px solid var(--line); }
-.health-card { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); }
-.health-card h2 { font-size: 22px; }
-.health-card p { margin-top: 6px; color: var(--muted); font-size: 16px; }
-.health-card .health-error { color: #ac3030; }
 
 @media (min-width: 901px) {
     th:first-child, .id-cell { position: sticky; left: 0; z-index: 2; }
@@ -231,7 +221,7 @@ td.actions-cell > div { display: flex; gap: 4px; }
 @media (max-width: 1100px) {
     .sidebar { width: 76px; padding: 24px 12px; align-items: center; }
     .brand { padding: 0; }
-    .brand > span:last-child, .workspace, .nav-caption, nav a > span, nav a > b, .sidebar-bottom { display: none; }
+    .brand > span:last-child, .workspace, nav a > span, nav a > b, .sidebar-bottom { display: none; }
     nav { margin-top: 32px; }
     nav a { padding: 12px; }
     .main-shell { margin-left: 76px; width: calc(100% - 76px); }
@@ -278,7 +268,6 @@ td.actions-cell > div { display: flex; gap: 4px; }
     .pagination select { min-width: 60px; }
     .pagination .icon-button { width: 36px; }
     .page-index { width: 28px; }
-    .below-table { margin-top: 14px; }
     .lookup-panel { gap: 14px; }
     .lookup-panel form { width: 100%; }
     .lookup-panel form > .field { flex: 1; min-width: 0; max-width: none; }
@@ -310,6 +299,4 @@ td.actions-cell > div { display: flex; gap: 4px; }
     .operation-card > form, .operation-result, .operation-card > .error-notice { grid-column: 1 / -1; }
     .operation-result { padding: 16px; }
     .operation-copy h2 { font-size: 20px; }
-    .health-card { grid-template-columns: 36px minmax(0, 1fr); gap: 16px; align-items: start; }
-    .health-card > .badge { grid-column: 2; justify-self: start; }
 }

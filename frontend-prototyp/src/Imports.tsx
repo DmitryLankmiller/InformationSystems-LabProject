@@ -103,10 +103,6 @@ function ImportDetails({
 					)}
 				</article>
 			)}
-			<p className="footnote">
-				<Icon name="refresh" size={17} /> Автоматическое обновление каждые 5
-				секунд.
-			</p>
 		</>
 	);
 }
@@ -306,10 +302,6 @@ function ImportList({
 					</div>
 				</>
 			)}
-			<p className="footnote">
-				<Icon name="refresh" size={17} /> Автоматическое обновление каждые 5
-				секунд.
-			</p>
 		</div>
 	);
 }

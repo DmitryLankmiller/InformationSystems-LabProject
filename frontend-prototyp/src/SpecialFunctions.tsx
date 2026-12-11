@@ -132,12 +132,13 @@ function OperationCard({
 	}
 	function coordinate(key: keyof typeof values, label: string) {
 		return (
-			<Field label={label} error={validation.errors[key]} required>
+			<Field label={label} error={validation.errors[key]}>
 				<input
 					type="text"
 					inputMode="decimal"
 					name={key}
 					value={values[key]}
+					aria-required="true"
 					aria-invalid={!!validation.errors[key]}
 					onBlur={(e) => validation.blur(key, e.target.value)}
 					onChange={(e) => {
@@ -226,10 +227,7 @@ export function SpecialFunctions({ onOpen }: { onOpen: (city: City) => void }) {
 	return (
 		<>
 			<div className="page-heading">
-				<div>
-					<h1>Специальные операции</h1>
-					<p>Поиск по характеристикам и расчёт расстояний.</p>
-				</div>
+				<h1>Специальные операции</h1>
 			</div>
 			<div className="operations-grid">
 				{operations.map((operation) => (
@@ -240,10 +238,6 @@ export function SpecialFunctions({ onOpen }: { onOpen: (city: City) => void }) {
 					/>
 				))}
 			</div>
-			<p className="footnote">
-				<Icon name="info" size={15} /> Для расчётов используется высота города;
-				если она не задана, принимается 0.
-			</p>
 		</>
 	);
 }
