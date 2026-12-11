@@ -30,6 +30,7 @@ public class ObjectStorageService {
                     requiredEnv("S3_ACCESS_KEY"),
                     requiredEnv("S3_SECRET_KEY"))))
             .forcePathStyle(true)
+            .overrideConfiguration(config -> config.apiCallTimeout(Duration.ofSeconds(30)))
             .httpClientBuilder(UrlConnectionHttpClient.builder()
                 .connectionTimeout(Duration.ofSeconds(5)))
             .build();
@@ -42,6 +43,10 @@ public class ObjectStorageService {
 
     public InputStream download(String key) {
         return client.getObject(request -> request.bucket(bucket).key(key));
+    }
+
+    public void delete(String key) {
+        client.deleteObject(request -> request.bucket(bucket).key(key));
     }
 
     @PreDestroy

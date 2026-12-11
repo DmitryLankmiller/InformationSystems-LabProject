@@ -38,8 +38,9 @@ interface Data {
 }
 interface History {
 	importStatus: string;
-	importedRowsCount: number | null;
+	importedRowsCount?: number | null;
 	errorMsg: string | null;
+	fileAvailable: boolean;
 }
 interface City {
 	id: number;
@@ -113,35 +114,44 @@ export default function (data: Data) {
 	rolledBack.add(Number(history?.importStatus === 'FAILED'));
 	check(history, {
 		'import failed': (h) => h?.importStatus === 'FAILED',
-		'no imported count': (h) => h?.importedRowsCount === null,
+		'no imported count': (h) => h !== null && h.importedRowsCount == null,
+		'file unavailable': (h) => h?.fileAvailable === false,
 		'error explained': (h) =>
 			typeof h?.errorMsg === 'string' && h.errorMsg.length > 0,
 	});
+	const file = http.get(`${url}/import/history/${id}/file`, {
+		...params,
+		responseCallback: http.expectedStatuses(404),
+	});
+	check(file, { 'rolled-back file: 404': (r) => r.status === 404 });
 	const listed = http.get(`${url}/cities?name=${encodeURIComponent(prefix)}`);
 	check(listed, {
 		'cities: 200': (r) => r.status === 200,
 		'no city from this file saved': (r) => r.json('totalElements') === 0,
 	});
-
-	// Reusing the first pair checks rollback of the nested coordinates too.
-	const probe = http.post(
-		`${url}/cities`,
-		JSON.stringify({
-			name: `${prefix}probe`,
-			coordinates: { x: data.x, y },
-			area: 10,
-			population: 1000,
-			capital: false,
-			governor: { name: `${prefix}governor` },
-		}),
-		{ headers: { 'Content-Type': 'application/json' } },
-	);
-	check(probe, {
-		'coordinates rolled back, create: 201': (r) => r.status === 201,
-	});
 }
 
 export function teardown(data: Data) {
+	// Verify rollback of each coordinate pair after the concurrent imports finish.
+	for (let index = 1; index <= data.users.length; index++) {
+		const name = `${data.prefix}-${index}-probe`;
+		const probe = http.post(
+			`${url}/cities`,
+			JSON.stringify({
+				name,
+				coordinates: { x: data.x, y: index * 10 },
+				area: 10,
+				population: 1000,
+				capital: false,
+				governor: { name },
+			}),
+			{ headers: { 'Content-Type': 'application/json' } },
+		);
+		check(probe, {
+			'coordinates rolled back, create: 201': (r) => r.status === 201,
+		});
+	}
+
 	const cities: City[] = [];
 	let page = 1;
 	let hasNext = true;

@@ -40,6 +40,7 @@ interface History {
     importStatus: string;
     userLogin: string;
     importedRowsCount: number | null;
+    fileAvailable: boolean;
 }
 interface City {
     id: number;
@@ -122,6 +123,10 @@ export default function (data: Data) {
         'import succeeded': (h) => h?.importStatus === 'SUCCESS',
         'owner and imported count match': (h) =>
             h?.userLogin === user.login && h.importedRowsCount === 3,
+        'file available': (h) => h?.fileAvailable === true,
+    });
+    check(http.get(`${url}/import/history/${id}/file`, params), {
+        'original CSV can be downloaded': (r) => r.status === 200 && r.body === csv,
     });
 
     const listed = http.get(

@@ -1,8 +1,7 @@
 package ru.ifmo.se.service;
 
-import java.io.InputStream;
+import java.io.ByteArrayInputStream;
 import java.time.ZonedDateTime;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -12,6 +11,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import jakarta.transaction.Transactional.TxType;
 import jakarta.validation.ConstraintViolation;
@@ -23,22 +24,21 @@ import ru.ifmo.se.exception.ImportDataException;
 import ru.ifmo.se.model.City;
 import ru.ifmo.se.model.Coordinates;
 import ru.ifmo.se.model.Human;
-import ru.ifmo.se.repository.CityRepository;
-import ru.ifmo.se.repository.CoordinatesRepository;
+import ru.ifmo.se.model.ImportCityHistory;
+import ru.ifmo.se.model.ImportStatus;
 import ru.ifmo.se.repository.HumanLookupRepository;
-import ru.ifmo.se.repository.HumanRepository;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.exc.InvalidFormatException;
 
 @Named
 @ApplicationScoped
 public class ImportCityExecutor {
+    @PersistenceContext(unitName = "city-PU")
+    private EntityManager em;
     @Inject
-    private CityRepository cityRepository;
+    private ImportHistoryService historyService;
     @Inject
-    private CoordinatesRepository coordinatesRepository;
-    @Inject
-    private HumanRepository humanRepository;
+    private ObjectStorageService storage;
     @Inject
     private HumanLookupRepository humanLookupRepository;
     @Inject
@@ -77,10 +77,21 @@ public class ImportCityExecutor {
     }
 
     @Transactional(value = TxType.REQUIRES_NEW)
-    public int executeImport(InputStream in, int historyId) {
+    public void executeImport(byte[] csv, int historyId) {
+        ImportCityHistory history = historyService.lockImport(historyId);
+        if (history == null || history.getImportStatus() != ImportStatus.RUNNING) {
+            return;
+        }
+
+        try {
+            storage.upload(history.getObjectKey(), new ByteArrayInputStream(csv), csv.length, "text/csv");
+        } catch (RuntimeException e) {
+            throw new ImportDataException("Не удалось сохранить CSV в файловом хранилище.", e);
+        }
+
         List<ImportCityDto> dtos;
         try {
-            dtos = parser.parseInputCsv(in);
+            dtos = parser.parseInputCsv(new ByteArrayInputStream(csv));
         } catch (ConstraintViolationException e) {
             String message = e.getConstraintViolations().stream()
                 .map(this::validationMessage)
@@ -90,26 +101,23 @@ public class ImportCityExecutor {
         } catch (JacksonException e) {
             throw new ImportDataException(csvMessage(e), e);
         }
-        List<Coordinates> coordinates = new ArrayList<>();
-        List<Human> governors = new ArrayList<>();
-        List<City> cities = new ArrayList<>();
-
         for (int i = 0; i < dtos.size(); i++) {
             ImportCityDto dto = dtos.get(i);
-            coordinates.add(createRawCoordinates(dto));
-            governors.add(getOrCreateRawHuman(dto, i + 1));
-            cities.add(createRawCity(dto));
+            Human governor = getOrCreateRawHuman(dto, i + 1);
+            if (dto.getGovernorId() == null) {
+                em.persist(governor);
+            }
+            Coordinates coordinates = createRawCoordinates(dto);
+            em.persist(coordinates);
+            City city = createRawCity(dto);
+            city.setCoordinates(coordinates);
+            city.setGovernor(governor);
+            em.persist(city);
         }
 
-        coordinates = coordinatesRepository.saveAll(coordinates);
-        governors = humanRepository.saveAll(governors);
-
-        for (int i = 0; i < cities.size(); ++i) {
-            cities.get(i).setCoordinates(coordinates.get(i));
-            cities.get(i).setGovernor(governors.get(i));
-        }
-
-        return cityRepository.saveAll(cities).size();
+        history.setImportedRowsCount(dtos.size());
+        history.setImportStatus(ImportStatus.SUCCESS);
+        history.setSagaPending(false);
     }
 
     private String validationMessage(ConstraintViolation<?> violation) {

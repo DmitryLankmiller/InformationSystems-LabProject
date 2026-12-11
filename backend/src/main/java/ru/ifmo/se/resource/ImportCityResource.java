@@ -78,7 +78,7 @@ public class ImportCityResource {
     @Produces("text/csv")
     public Response downloadImportFile(@PathParam("id") @NotNull @Positive Integer id) {
         ImportCityHistory history = getAccessibleHistory(id);
-        if (history.getObjectKey() == null) {
+        if (!history.isFileAvailable()) {
             return fileNotFound();
         }
 

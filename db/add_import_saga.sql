@@ -1,0 +1,2 @@
+ALTER TABLE import_city_history
+    ADD COLUMN IF NOT EXISTS saga_pending BOOLEAN NOT NULL DEFAULT FALSE;

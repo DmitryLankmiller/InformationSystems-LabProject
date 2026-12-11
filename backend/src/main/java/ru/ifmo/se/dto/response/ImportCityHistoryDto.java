@@ -21,7 +21,7 @@ public class ImportCityHistoryDto {
         return ImportCityHistoryDto.builder()
             .id(e.getId())
             .fileName(e.getFileName())
-            .fileAvailable(e.getObjectKey() != null)
+            .fileAvailable(e.isFileAvailable())
             .userLogin(e.getUserLogin())
             .importStatus(e.getImportStatus())
             .importDate(e.getImportDate())

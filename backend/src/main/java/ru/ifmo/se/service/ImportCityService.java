@@ -1,6 +1,5 @@
 package ru.ifmo.se.service;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.SQLException;
@@ -14,8 +13,6 @@ import jakarta.enterprise.concurrent.ManagedExecutorService;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
-import jakarta.transaction.Transactional;
-import jakarta.transaction.Transactional.TxType;
 import ru.ifmo.se.exception.ImportDataException;
 import ru.ifmo.se.exception.ImportSubmissionException;
 import ru.ifmo.se.model.ImportCityHistory;
@@ -36,37 +33,17 @@ public class ImportCityService {
 
     private Runnable importTask(byte[] csv, int historyId) {
         return () -> {
-            int rows;
             try {
-                String objectKey = uploadFile(csv);
-                historyService.attachFile(historyId, objectKey);
-                rows = importExecutor.executeImport(new ByteArrayInputStream(csv), historyId);
+                importExecutor.executeImport(csv, historyId);
             } catch (RuntimeException e) {
                 markFailed(historyId, e);
-                return;
-            }
-            try {
-                historyService.markImportHistorySuccess(historyId, rows);
-            } catch (RuntimeException e) {
-                LOGGER.log(Level.SEVERE,
-                    "Города импорта " + historyId + " сохранены, но не удалось обновить историю.", e);
             }
         };
     }
 
-    private String uploadFile(byte[] csv) {
-        String objectKey = "imports/" + UUID.randomUUID() + ".csv";
-        try {
-            storage.upload(objectKey, new ByteArrayInputStream(csv), csv.length, "text/csv");
-        } catch (RuntimeException e) {
-            throw new ImportDataException("Не удалось сохранить CSV в файловом хранилище.", e);
-        }
-        return objectKey;
-    }
-
-    @Transactional(value = TxType.REQUIRED)
     public ImportCityHistory acceptImport(InputStream in, String fileName, String userLogin) {
-        ImportCityHistory history = historyService.createNewImportHistory(fileName, userLogin);
+        String objectKey = "imports/" + UUID.randomUUID() + ".csv";
+        ImportCityHistory history = historyService.createNewImportHistory(fileName, userLogin, objectKey);
         try {
             executor.submit(importTask(in.readAllBytes(), history.getId()));
         } catch (IOException | RejectedExecutionException e) {
@@ -78,11 +55,28 @@ public class ImportCityService {
     }
 
     private void markFailed(int historyId, Exception error) {
-        LOGGER.log(Level.WARNING, "Импорт " + historyId + " не выполнен.", error);
+        LOGGER.log(Level.WARNING, "При выполнении импорта " + historyId + " возникла ошибка.", error);
         try {
-            historyService.markImportHistoryFailed(historyId, failureMessage(error));
+            removeFile(historyId, historyService.markFailed(historyId, failureMessage(error)));
         } catch (RuntimeException historyError) {
-            LOGGER.log(Level.SEVERE, "Не удалось сохранить ошибку импорта " + historyId + ".", historyError);
+            LOGGER.log(Level.WARNING, "Компенсация импорта " + historyId + " будет повторена.", historyError);
+        }
+    }
+
+    public void retryPendingCleanups() {
+        for (int historyId : historyService.findPendingCleanups()) {
+            try {
+                removeFile(historyId, historyService.recoverPendingCleanup(historyId));
+            } catch (RuntimeException e) {
+                LOGGER.log(Level.WARNING, "Компенсация импорта " + historyId + " будет повторена.", e);
+            }
+        }
+    }
+
+    private void removeFile(int historyId, String objectKey) {
+        if (objectKey != null) {
+            storage.delete(objectKey);
+            historyService.completeCleanup(historyId, objectKey);
         }
     }
 

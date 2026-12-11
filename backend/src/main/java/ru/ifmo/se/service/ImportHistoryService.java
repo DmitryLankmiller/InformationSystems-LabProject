@@ -1,5 +1,6 @@
 package ru.ifmo.se.service;
 
+import java.util.List;
 import java.util.NoSuchElementException;
 
 import jakarta.data.Order;
@@ -10,6 +11,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import jakarta.transaction.Transactional.TxType;
@@ -19,7 +21,6 @@ import ru.ifmo.se.cache.LogL2Cache;
 import ru.ifmo.se.dto.response.ImportCityHistoryDto;
 import ru.ifmo.se.dto.response.PageResponse;
 import ru.ifmo.se.exception.ImportSubmissionException;
-import ru.ifmo.se.exception.UpdateImportHistoryException;
 import ru.ifmo.se.model.ImportCityHistory;
 import ru.ifmo.se.model.ImportStatus;
 import ru.ifmo.se.repository.ImportCityHistoryRepository;
@@ -62,53 +63,76 @@ public class ImportHistoryService {
     }
 
     @Transactional(value = TxType.REQUIRES_NEW)
-    public ImportCityHistory createNewImportHistory(String fileName, String userLogin) {
+    public ImportCityHistory createNewImportHistory(String fileName, String userLogin, String objectKey) {
         try {
             ImportCityHistory history = ImportCityHistory.builder()
                 .fileName(fileName)
+                .objectKey(objectKey)
+                .sagaPending(true)
                 .userLogin(userLogin)
                 .importStatus(ImportStatus.RUNNING)
                 .build();
-            return historyRepository.save(history);
+            em.persist(history);
+            return history;
         } catch (RuntimeException e) { // db errors
             throw new ImportSubmissionException(e);
         }
     }
 
-    @Transactional(TxType.REQUIRES_NEW)
-    public void attachFile(int historyId, String objectKey) {
-        getImportHistoryById(historyId).setObjectKey(objectKey);
+    @Transactional(TxType.MANDATORY)
+    public ImportCityHistory lockImport(int historyId) {
+        return em.find(ImportCityHistory.class, historyId, LockModeType.PESSIMISTIC_WRITE);
     }
 
-    @Transactional(value = TxType.REQUIRES_NEW)
-    public void markImportHistorySuccess(ImportCityHistory history, int rows) {
-        try {
-            history.setImportStatus(ImportStatus.SUCCESS);
-            history.setImportedRowsCount(rows);
-            history.setErrorMsg(null);
-            historyRepository.update(history);
-        } catch (RuntimeException e) { // db exception
-            throw new UpdateImportHistoryException("Не удалось сохранить результат импорта.", e);
+    @Transactional(TxType.REQUIRES_NEW)
+    public String markFailed(int historyId, String errorMsg) {
+        return prepareCleanup(lockImport(historyId), errorMsg);
+    }
+
+    @Transactional
+    public List<Integer> findPendingCleanups() {
+        return em.createQuery("""
+            SELECT h.id FROM ImportCityHistory h
+            WHERE h.sagaPending = true AND (h.importStatus = :failed OR
+                (h.importStatus = :running AND h.importDate < local datetime - 2 minute))
+            ORDER BY h.id
+            """, Integer.class)
+            .setParameter("failed", ImportStatus.FAILED)
+            .setParameter("running", ImportStatus.RUNNING)
+            .setMaxResults(20)
+            .getResultList();
+    }
+
+    @Transactional(TxType.REQUIRES_NEW)
+    public String recoverPendingCleanup(int historyId) {
+        List<ImportCityHistory> locked = em.createQuery(
+            "SELECT h FROM ImportCityHistory h WHERE h.id = :id AND h.sagaPending = true",
+            ImportCityHistory.class)
+            .setParameter("id", historyId)
+            .setLockMode(LockModeType.PESSIMISTIC_WRITE)
+            .setHint("jakarta.persistence.lock.timeout", -2)
+            .getResultList();
+        return prepareCleanup(locked.isEmpty() ? null : locked.getFirst(), "Импорт был прерван.");
+    }
+
+    @Transactional(TxType.REQUIRES_NEW)
+    public void completeCleanup(int historyId, String objectKey) {
+        ImportCityHistory history = lockImport(historyId);
+        if (history != null && history.getImportStatus() == ImportStatus.FAILED
+            && objectKey.equals(history.getObjectKey())) {
+            history.setObjectKey(null);
+            history.setSagaPending(false);
         }
     }
 
-    @Transactional(value = TxType.REQUIRES_NEW)
-    public void markImportHistorySuccess(int historyId, int rows) {
-        ImportCityHistory history = historyRepository.findById(historyId).orElseThrow();
-        markImportHistorySuccess(history, rows);
-    }
-
-    @Transactional(value = TxType.REQUIRES_NEW)
-    public ImportCityHistory markImportHistoryFailed(ImportCityHistory history, String errorMsg) {
-        history.setImportStatus(ImportStatus.FAILED);
-        history.setImportedRowsCount(null);
-        history.setErrorMsg(errorMsg);
-        return historyRepository.update(history);
-    }
-
-    @Transactional(value = TxType.REQUIRES_NEW)
-    public ImportCityHistory markImportHistoryFailed(int historyId, String errorMsg) {
-        ImportCityHistory history = historyRepository.findById(historyId).orElseThrow();
-        return markImportHistoryFailed(history, errorMsg);
+    private String prepareCleanup(ImportCityHistory history, String errorMsg) {
+        if (history == null || !history.isSagaPending() || history.getImportStatus() == ImportStatus.SUCCESS) {
+            return null;
+        }
+        if (history.getImportStatus() == ImportStatus.RUNNING) {
+            history.setImportStatus(ImportStatus.FAILED);
+            history.setErrorMsg(errorMsg);
+        }
+        return history.getObjectKey();
     }
 }

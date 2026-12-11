@@ -40,6 +40,9 @@ public class ImportCityHistory {
     @Column(name = "object_key")
     private String objectKey;
 
+    @Column(name = "saga_pending")
+    private boolean sagaPending;
+
     @Column(name = "user_login")
     private String userLogin;
 
@@ -56,4 +59,8 @@ public class ImportCityHistory {
 
     @Column(name = "error_msg")
     private String errorMsg;
+
+    public boolean isFileAvailable() {
+        return importStatus == ImportStatus.SUCCESS && objectKey != null;
+    }
 }
