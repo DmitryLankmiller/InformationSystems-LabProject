@@ -1,7 +1,6 @@
 import http from 'k6/http';
-import encoding from 'k6/encoding';
 import { check, fail, sleep } from 'k6';
-import { Counter } from 'k6/metrics';
+import { Counter, Trend } from 'k6/metrics';
 import type { Options } from 'k6/options';
 
 const url = (__ENV.BASE_URL || 'https://se.ifmo.ru/~s373305/is/api').replace(
@@ -9,8 +8,13 @@ const url = (__ENV.BASE_URL || 'https://se.ifmo.ru/~s373305/is/api').replace(
     '',
 );
 const vus = Number(__ENV.VUS || 5);
+const rowCount = Number(__ENV.ROWS || 3);
+if (!Number.isSafeInteger(rowCount) || rowCount < 1)
+    throw new Error('ROWS must be a positive integer');
+
 const accepted = new Counter('responses_202');
 const completed = new Counter('imports_success');
+const importDuration = new Trend('import_to_success_ms', true);
 
 export const options: Options = {
     scenarios: {
@@ -18,7 +22,7 @@ export const options: Options = {
             executor: 'per-vu-iterations',
             vus,
             iterations: 1,
-            maxDuration: '3m',
+            maxDuration: __ENV.MAX_DURATION || '3m',
         },
     },
     setupTimeout: '2m',
@@ -34,7 +38,7 @@ interface Data {
     prefix: string;
     x: number;
     startAt: number;
-    users: { login: string; authorization: string }[];
+    users: { login: string; accessToken: string }[];
 }
 interface History {
     importStatus: string;
@@ -47,8 +51,14 @@ interface City {
     name: string;
     area: number;
     population: number;
+    capital: boolean;
     coordinates: { x: number; y: number };
     governor: { name: string };
+}
+interface CityPage {
+    content: City[];
+    totalElements: number;
+    hasNext: boolean;
 }
 
 export function setup(): Data {
@@ -64,11 +74,11 @@ export function setup(): Data {
             },
         );
         if (!check(response, { 'register: 201': (r) => r.status === 201 }))
-            fail('Registration failed');
-        return {
-            login,
-            authorization: `Basic ${encoding.b64encode(`${login}:${password}`)}`,
-        };
+            fail(`Registration failed: HTTP ${response.status}`);
+        const accessToken = response.json('accessToken');
+        if (typeof accessToken !== 'string' || !accessToken)
+            fail('Registration did not issue an access token');
+        return { login, accessToken };
     });
     return {
         prefix,
@@ -81,22 +91,30 @@ export function setup(): Data {
 export default function (data: Data) {
     const user = data.users[__VU - 1];
     const prefix = `${data.prefix}-${__VU}-`;
-    const rows = [0, 1, 2].map(
-        (index) =>
-            `${prefix}${index},${data.x},${__VU * 10 + index},${10 + index},${1000 + index},false,${prefix}governor-${index}`,
-    );
+    const rows = Array.from({ length: rowCount }, (_, index) => ({
+        name: `${prefix}${index}`,
+        x: data.x - index,
+        y: __VU,
+        area: 10 + Math.floor(Math.random() * 1000),
+        population: 1000 + Math.floor(Math.random() * 100_000),
+        capital: Math.random() < 0.1,
+        governorName: `${prefix}governor-${index}`,
+    }));
     const csv = [
         'name,coordinates_x,coordinates_y,area,population,capital,governor_name',
-        ...rows,
+        ...rows.map((row) =>
+            [row.name, row.x, row.y, row.area, row.population, row.capital, row.governorName].join(','),
+        ),
         '',
     ].join('\r\n');
     const params = {
-        headers: { Authorization: user.authorization },
+        headers: { Authorization: `Bearer ${user.accessToken}` },
         redirects: 0,
         timeout: '15s',
     };
 
     sleep(Math.max(0, (data.startAt - Date.now()) / 1000));
+    const started = Date.now();
     const response = http.post(
         `${url}/import/accept`,
         {
@@ -106,7 +124,7 @@ export default function (data: Data) {
     );
     accepted.add(Number(response.status === 202));
     if (!check(response, { 'upload: 202': (r) => r.status === 202 }))
-        fail('Upload failed');
+        fail(`Upload failed: HTTP ${response.status}`);
     const id = response.json('id') as number;
 
     let history: History | null = null;
@@ -119,40 +137,44 @@ export default function (data: Data) {
         sleep(0.5);
     }
     completed.add(Number(history?.importStatus === 'SUCCESS'));
+    if (history?.importStatus === 'SUCCESS')
+        importDuration.add(Date.now() - started);
     check(history, {
         'import succeeded': (h) => h?.importStatus === 'SUCCESS',
         'owner and imported count match': (h) =>
-            h?.userLogin === user.login && h.importedRowsCount === 3,
+            h?.userLogin === user.login && h.importedRowsCount === rowCount,
         'file available': (h) => h?.fileAvailable === true,
     });
     check(http.get(`${url}/import/history/${id}/file`, params), {
         'original CSV can be downloaded': (r) => r.status === 200 && r.body === csv,
     });
 
-    const listed = http.get(
-        `${url}/cities?name=${encodeURIComponent(prefix)}&size=1000`,
-    );
-    check(listed, { 'cities: 200': (r) => r.status === 200 });
-    const page = listed.json() as unknown as {
-        totalElements: number;
-        content: City[];
-    };
-    check(page, {
-        'whole batch saved': (p) =>
-            p.totalElements === 3 && p.content.length === 3,
-        'fields and relations match CSV': (p) =>
-            [0, 1, 2].every((index) =>
-                p.content.some(
-                    (city) =>
-                        city.name === `${prefix}${index}` &&
-                        city.area === 10 + index &&
-                        city.population === 1000 + index &&
-                        city.coordinates.x === data.x &&
-                        city.coordinates.y === __VU * 10 + index &&
-                        city.governor.name === `${prefix}governor-${index}`,
-                ),
-            ),
-    });
+    const expected = new Map(rows.map((row) => [row.name, row]));
+    let pageNumber = 1;
+    let hasNext = true;
+    let cityCount = 0;
+    while (hasNext) {
+        const page = listCities(prefix, pageNumber++);
+        check(page, {
+            'total matches CSV': (p) => p.totalElements === rowCount,
+            'fields and relations match CSV': (p) =>
+                p.content.every((city) => {
+                    const row = expected.get(city.name);
+                    return (
+                        !!row &&
+                        city.area === row.area &&
+                        city.population === row.population &&
+                        city.capital === row.capital &&
+                        city.coordinates.x === row.x &&
+                        city.coordinates.y === row.y &&
+                        city.governor.name === row.governorName
+                    );
+                }),
+        });
+        cityCount += page.content.length;
+        hasNext = page.hasNext;
+    }
+    check(cityCount, { 'whole batch saved': (count) => count === rowCount });
 }
 
 export function teardown(data: Data) {
@@ -160,15 +182,7 @@ export function teardown(data: Data) {
     let page = 1;
     let hasNext = true;
     while (hasNext) {
-        const response = http.get(
-            `${url}/cities?name=${encodeURIComponent(data.prefix)}&size=1000&page=${page++}`,
-        );
-        if (!check(response, { 'cleanup list: 200': (r) => r.status === 200 }))
-            fail('Cleanup unavailable');
-        const result = response.json() as unknown as {
-            content: City[];
-            hasNext: boolean;
-        };
+        const result = listCities(data.prefix, page++);
         cities.push(
             ...result.content.filter((city) =>
                 city.name.startsWith(data.prefix),
@@ -181,4 +195,13 @@ export function teardown(data: Data) {
             'cleanup: 204': (r) => r.status === 204,
         });
     }
+}
+
+function listCities(prefix: string, page: number): CityPage {
+    const response = http.get(
+        `${url}/cities?name=${encodeURIComponent(prefix)}&size=1000&page=${page}`,
+    );
+    if (!check(response, { 'cities: 200': (r) => r.status === 200 }))
+        fail(`City list failed: HTTP ${response.status}`);
+    return response.json() as unknown as CityPage;
 }

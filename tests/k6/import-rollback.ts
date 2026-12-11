@@ -1,5 +1,4 @@
 import http from 'k6/http';
-import encoding from 'k6/encoding';
 import { check, fail, sleep } from 'k6';
 import { Counter } from 'k6/metrics';
 import type { Options } from 'k6/options';
@@ -18,7 +17,7 @@ export const options: Options = {
 			executor: 'per-vu-iterations',
 			vus,
 			iterations: 1,
-			maxDuration: '3m',
+			maxDuration: __ENV.MAX_DURATION || '3m',
 		},
 	},
 	setupTimeout: '2m',
@@ -34,7 +33,7 @@ interface Data {
 	prefix: string;
 	x: number;
 	startAt: number;
-	users: { authorization: string }[];
+	accessTokens: string[];
 }
 interface History {
 	importStatus: string;
@@ -49,7 +48,7 @@ interface City {
 
 export function setup(): Data {
 	const prefix = `k6-rollback-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
-	const users = Array.from({ length: vus }, (_, index) => {
+	const accessTokens = Array.from({ length: vus }, (_, index) => {
 		const login = `${prefix}-${index}`;
 		const password = `Password-${prefix}`;
 		const response = http.post(
@@ -60,14 +59,15 @@ export function setup(): Data {
 			},
 		);
 		if (!check(response, { 'register: 201': (r) => r.status === 201 }))
-			fail('Registration failed');
-		return {
-			authorization: `Basic ${encoding.b64encode(`${login}:${password}`)}`,
-		};
+			fail(`Registration failed: HTTP ${response.status}`);
+		const accessToken = response.json('accessToken');
+		if (typeof accessToken !== 'string' || !accessToken)
+			fail('Registration did not issue an access token');
+		return accessToken;
 	});
 	return {
 		prefix,
-		users,
+		accessTokens,
 		x: -Math.floor(Math.random() * 1_000_000_000),
 		startAt: Date.now() + 3000,
 	};
@@ -84,7 +84,7 @@ export default function (data: Data) {
 		'',
 	].join('\r\n');
 	const params = {
-		headers: { Authorization: data.users[__VU - 1].authorization },
+		headers: { Authorization: `Bearer ${data.accessTokens[__VU - 1]}` },
 		redirects: 0,
 		timeout: '15s',
 	};
@@ -99,7 +99,7 @@ export default function (data: Data) {
 	);
 	accepted.add(Number(response.status === 202));
 	if (!check(response, { 'upload: 202': (r) => r.status === 202 }))
-		fail('Upload failed');
+		fail(`Upload failed: HTTP ${response.status}`);
 	const id = response.json('id') as number;
 
 	let history: History | null = null;
@@ -133,7 +133,7 @@ export default function (data: Data) {
 
 export function teardown(data: Data) {
 	// Verify rollback of each coordinate pair after the concurrent imports finish.
-	for (let index = 1; index <= data.users.length; index++) {
+	for (let index = 1; index <= data.accessTokens.length; index++) {
 		const name = `${data.prefix}-${index}-probe`;
 		const probe = http.post(
 			`${url}/cities`,
