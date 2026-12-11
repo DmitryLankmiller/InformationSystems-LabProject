@@ -36,7 +36,8 @@ public class L2CacheLoggingInterceptor {
         try {
             return context.proceed();
         } finally {
-            LOGGER.info(() -> "L2 cache totals after %s hits=%d misses=%d".formatted(
+            LOGGER.info(() -> "L2 cache totals after %s.%s hits=%d misses=%d".formatted(
+                context.getMethod().getDeclaringClass().getSimpleName(),
                 context.getMethod().getName(),
                 statistics.getSecondLevelCacheHitCount(),
                 statistics.getSecondLevelCacheMissCount()));

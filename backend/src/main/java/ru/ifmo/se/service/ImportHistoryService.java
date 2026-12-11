@@ -1,5 +1,7 @@
 package ru.ifmo.se.service;
 
+import java.util.NoSuchElementException;
+
 import jakarta.data.Order;
 import jakarta.data.Sort;
 import jakarta.data.page.Page;
@@ -7,10 +9,13 @@ import jakarta.data.page.PageRequest;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import jakarta.transaction.Transactional.TxType;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import ru.ifmo.se.cache.LogL2Cache;
 import ru.ifmo.se.dto.response.ImportCityHistoryDto;
 import ru.ifmo.se.dto.response.PageResponse;
 import ru.ifmo.se.exception.ImportSubmissionException;
@@ -25,9 +30,17 @@ public class ImportHistoryService {
     @Inject
     private ImportCityHistoryRepository historyRepository;
 
+    @PersistenceContext(unitName = "city-PU")
+    private EntityManager em;
+
+    @LogL2Cache
     @Transactional
     public ImportCityHistory getImportHistoryById(@NotNull @Positive Integer id) {
-        return historyRepository.findById(id).orElseThrow();
+        ImportCityHistory history = em.find(ImportCityHistory.class, id);
+        if (history == null) {
+            throw new NoSuchElementException();
+        }
+        return history;
     }
 
     @Transactional

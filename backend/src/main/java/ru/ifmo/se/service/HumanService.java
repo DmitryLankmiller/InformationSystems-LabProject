@@ -7,6 +7,7 @@ import jakarta.transaction.Transactional;
 import ru.ifmo.se.dto.request.CreateHumanDto;
 import ru.ifmo.se.dto.request.UpdateHumanDto;
 import ru.ifmo.se.model.Human;
+import ru.ifmo.se.repository.HumanLookupRepository;
 import ru.ifmo.se.repository.HumanRepository;
 import ru.ifmo.se.utils.PatchManager;
 
@@ -16,10 +17,12 @@ public class HumanService {
     @Inject
     HumanRepository repository;
     @Inject
+    private HumanLookupRepository humanLookupRepository;
+    @Inject
     private PatchManager patchManager;
 
     public Human getHumanById(int id) {
-        return repository.findById(id).orElseThrow();
+        return humanLookupRepository.findById(id).orElseThrow();
     }
 
     @Transactional

@@ -25,6 +25,7 @@ import ru.ifmo.se.model.Coordinates;
 import ru.ifmo.se.model.Human;
 import ru.ifmo.se.repository.CityRepository;
 import ru.ifmo.se.repository.CoordinatesRepository;
+import ru.ifmo.se.repository.HumanLookupRepository;
 import ru.ifmo.se.repository.HumanRepository;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.exc.InvalidFormatException;
@@ -39,6 +40,8 @@ public class ImportCityExecutor {
     @Inject
     private HumanRepository humanRepository;
     @Inject
+    private HumanLookupRepository humanLookupRepository;
+    @Inject
     private ImportCityParser parser;
 
     private Coordinates createRawCoordinates(ImportCityDto dto) {
@@ -49,7 +52,7 @@ public class ImportCityExecutor {
     }
 
     private Human getOrCreateRawHuman(ImportCityDto dto, int record) {
-        return dto.getGovernorId() != null ? humanRepository.findById(dto.getGovernorId())
+        return dto.getGovernorId() != null ? humanLookupRepository.findById(dto.getGovernorId())
             .orElseThrow(() -> new ImportDataException(
                 "Запись %d, поле «governor_id»: губернатор с ID %d не найден."
                     .formatted(record, dto.getGovernorId())))
