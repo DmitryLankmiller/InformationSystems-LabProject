@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { api } from './api';
 import type { AuthSession, City, CityPage } from './api';
 import { AuthDialog } from './AuthDialog';
+import { expiresAt, restoreSession, storeSession } from './authStorage';
 import { CityForm } from './CityForm';
 import { Empty, ErrorNotice, Icon, Modal } from './components';
 import { climates, date, living, number } from './format';
@@ -118,7 +119,7 @@ function CityDetails({
 
 function App() {
 	const [section, setSection] = useState<Section>(sectionFromHash);
-	const [session, setSession] = useState<AuthSession | null>(null);
+	const [session, setSession] = useState<AuthSession | null>(restoreSession);
 	const [showAuth, setShowAuth] = useState(false);
 	const [page, setPage] = useState(1);
 	const [size, setSize] = useState(10);
@@ -155,6 +156,12 @@ function App() {
 		setModal({ type: 'detail', city });
 	}, []);
 
+	useEffect(() => {
+		storeSession(session);
+		if (!session) return;
+		const timer = setTimeout(onUnauthorized, expiresAt(session.accessToken) - Date.now());
+		return () => clearTimeout(timer);
+	}, [session, onUnauthorized]);
 	useEffect(() => {
 		const change = () => setSection(sectionFromHash());
 		window.addEventListener('hashchange', change);

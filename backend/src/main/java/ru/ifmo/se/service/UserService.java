@@ -3,6 +3,7 @@ package ru.ifmo.se.service;
 import java.sql.SQLException;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -19,12 +20,14 @@ public class UserService {
     private UserRepository repository;
     @Inject
     private Pbkdf2PasswordHash passwordHash;
+    private String dummyPasswordHash;
 
     @PostConstruct
     void configurePasswordHash() {
         passwordHash.initialize(Map.of(
             "Pbkdf2PasswordHash.Algorithm", "PBKDF2WithHmacSHA256",
             "Pbkdf2PasswordHash.Iterations", "600000"));
+        dummyPasswordHash = passwordHash.generate(UUID.randomUUID().toString().toCharArray());
     }
 
     public Optional<User> register(RegisterUserDto dto) {
@@ -49,12 +52,9 @@ public class UserService {
     }
 
     public Optional<User> authenticate(String login, String password) {
-        return repository.findByLogin(login)
-            .filter(user -> user.getPasswordHash() != null)
-            .filter(user -> passwordHash.verify(password.toCharArray(), user.getPasswordHash()));
-    }
-
-    public User getByLogin(String login) {
-        return repository.findByLogin(login).orElseThrow();
+        var user = repository.findByLogin(login).filter(found -> found.getPasswordHash() != null);
+        String hash = user.map(User::getPasswordHash).orElse(dummyPasswordHash);
+        boolean matches = passwordHash.verify(password.toCharArray(), hash);
+        return matches ? user : Optional.empty();
     }
 }

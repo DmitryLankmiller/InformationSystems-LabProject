@@ -42,7 +42,7 @@ export interface Credentials {
 }
 export interface AuthSession {
 	user: User;
-	authorization: string;
+	accessToken: string;
 }
 export interface ImportHistory {
 	id: number;
@@ -176,19 +176,12 @@ export interface ListQuery {
 	sort?: string;
 }
 
-function basicAuthorization({ login, password }: Credentials) {
-	const bytes = new TextEncoder().encode(`${login}:${password}`);
-	return `Basic ${btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(''))}`;
-}
-
 export const api = {
 	login: async (credentials: Credentials): Promise<AuthSession> => {
-		const authorization = basicAuthorization(credentials);
 		try {
-			const user = await request<User>('/auth/login', {
-				method: 'POST', headers: { Authorization: authorization },
+			return await request<AuthSession>('/auth/login', {
+				method: 'POST', body: JSON.stringify(credentials),
 			});
-			return { user, authorization };
 		} catch (error) {
 			if (error instanceof ApiError && error.status === 401)
 				throw new ApiError(401, 'Неверный логин или пароль.');
@@ -197,10 +190,9 @@ export const api = {
 	},
 	register: async (credentials: Credentials): Promise<AuthSession> => {
 		try {
-			const user = await request<User>('/auth/register', {
+			return await request<AuthSession>('/auth/register', {
 				method: 'POST', body: JSON.stringify(credentials),
 			});
-			return { user, authorization: basicAuthorization(credentials) };
 		} catch (error) {
 			if (error instanceof ApiError && error.status === 409)
 				throw new ApiError(409, 'Этот логин уже занят. Выберите другой.');
@@ -209,17 +201,17 @@ export const api = {
 	},
 	imports: (page: number, size: number, session: AuthSession, signal?: AbortSignal) =>
 		request<ImportPage>(`/import/history?${new URLSearchParams({ page: String(page), size: String(size) })}`, {
-			headers: { Authorization: session.authorization }, signal,
+			headers: { Authorization: `Bearer ${session.accessToken}` }, signal,
 		}),
 	importHistory: (id: number, session: AuthSession, signal?: AbortSignal) =>
 		request<ImportHistory>(`/import/history/${id}`, {
-			headers: { Authorization: session.authorization }, signal,
+			headers: { Authorization: `Bearer ${session.accessToken}` }, signal,
 		}),
 	downloadImportFile: (id: number, session: AuthSession, signal: AbortSignal) =>
 		request(
 			`/import/history/${id}/file`,
 			{
-				headers: { Accept: 'text/csv, application/json', Authorization: session.authorization },
+				headers: { Accept: 'text/csv, application/json', Authorization: `Bearer ${session.accessToken}` },
 				signal,
 			},
 			(response) => {
@@ -233,7 +225,7 @@ export const api = {
 		const body = new FormData();
 		body.append('import_csv', file);
 		return request<ImportHistory>('/import/accept', {
-			method: 'POST', headers: { Authorization: session.authorization }, body,
+			method: 'POST', headers: { Authorization: `Bearer ${session.accessToken}` }, body,
 		}).catch((error: unknown) => {
 			if (error instanceof ApiError && error.status === 413)
 				throw new ApiError(413, 'Файл слишком большой. Разделите его на несколько файлов.');
