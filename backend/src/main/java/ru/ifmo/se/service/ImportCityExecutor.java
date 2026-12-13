@@ -38,8 +38,6 @@ public class ImportCityExecutor {
     @Inject
     private ImportHistoryService historyService;
     @Inject
-    private ObjectStorageService storage;
-    @Inject
     private HumanLookupRepository humanLookupRepository;
     @Inject
     private ImportCityParser parser;
@@ -77,30 +75,12 @@ public class ImportCityExecutor {
     }
 
     @Transactional(value = TxType.REQUIRES_NEW)
-    public void executeImport(byte[] csv, int historyId) {
+    public void executeImport(List<ImportCityDto> dtos, int historyId) {
         ImportCityHistory history = historyService.lockImport(historyId);
         if (history == null || history.getImportStatus() != ImportStatus.RUNNING) {
             return;
         }
 
-        try {
-            storage.upload(history.getObjectKey(), new ByteArrayInputStream(csv), csv.length, "text/csv");
-        } catch (RuntimeException e) {
-            throw new ImportDataException("Не удалось сохранить CSV в файловом хранилище.", e);
-        }
-
-        List<ImportCityDto> dtos;
-        try {
-            dtos = parser.parseInputCsv(new ByteArrayInputStream(csv));
-        } catch (ConstraintViolationException e) {
-            String message = e.getConstraintViolations().stream()
-                .map(this::validationMessage)
-                .sorted()
-                .collect(Collectors.joining(" "));
-            throw new ImportDataException(message, e);
-        } catch (JacksonException e) {
-            throw new ImportDataException(csvMessage(e), e);
-        }
         for (int i = 0; i < dtos.size(); i++) {
             ImportCityDto dto = dtos.get(i);
             Human governor = getOrCreateRawHuman(dto, i + 1);
@@ -118,6 +98,20 @@ public class ImportCityExecutor {
         history.setImportedRowsCount(dtos.size());
         history.setImportStatus(ImportStatus.SUCCESS);
         history.setSagaPending(false);
+    }
+
+    public List<ImportCityDto> parseCsv(byte[] csv) {
+        try {
+            return parser.parseInputCsv(new ByteArrayInputStream(csv));
+        } catch (ConstraintViolationException e) {
+            String message = e.getConstraintViolations().stream()
+                .map(this::validationMessage)
+                .sorted()
+                .collect(Collectors.joining(" "));
+            throw new ImportDataException(message, e);
+        } catch (JacksonException e) {
+            throw new ImportDataException(csvMessage(e), e);
+        }
     }
 
     private String validationMessage(ConstraintViolation<?> violation) {

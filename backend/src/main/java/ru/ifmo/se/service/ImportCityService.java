@@ -1,9 +1,12 @@
 package ru.ifmo.se.service;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.SQLException;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -22,6 +25,8 @@ import ru.ifmo.se.model.ImportCityHistory;
 public class ImportCityService {
     private static final Logger LOGGER = Logger.getLogger(ImportCityService.class.getName());
 
+    private final Set<Integer> claimedImports = ConcurrentHashMap.newKeySet();
+
     @Resource(lookup = "java:comp/DefaultManagedExecutorService")
     private ManagedExecutorService executor;
     @Inject
@@ -33,12 +38,31 @@ public class ImportCityService {
 
     private Runnable importTask(byte[] csv, int historyId) {
         return () -> {
+            if (!claimedImports.add(historyId)) {
+                return;
+            }
             try {
-                importExecutor.executeImport(csv, historyId);
+                String objectKey = historyService.findRunningObjectKey(historyId);
+                if (objectKey == null) {
+                    return;
+                }
+                var cities = importExecutor.parseCsv(csv);
+                uploadFile(csv, objectKey);
+                importExecutor.executeImport(cities, historyId);
             } catch (RuntimeException e) {
                 markFailed(historyId, e);
+            } finally {
+                claimedImports.remove(historyId);
             }
         };
+    }
+
+    private void uploadFile(byte[] csv, String objectKey) {
+        try {
+            storage.upload(objectKey, new ByteArrayInputStream(csv), csv.length, "text/csv");
+        } catch (RuntimeException e) {
+            throw new ImportDataException("Не удалось сохранить CSV в файловом хранилище.", e);
+        }
     }
 
     public ImportCityHistory acceptImport(InputStream in, String fileName, String userLogin) {
@@ -65,10 +89,15 @@ public class ImportCityService {
 
     public void retryPendingCleanups() {
         for (int historyId : historyService.findPendingCleanups()) {
+            if (!claimedImports.add(historyId)) {
+                continue;
+            }
             try {
                 removeFile(historyId, historyService.recoverPendingCleanup(historyId));
             } catch (RuntimeException e) {
                 LOGGER.log(Level.WARNING, "Компенсация импорта " + historyId + " будет повторена.", e);
+            } finally {
+                claimedImports.remove(historyId);
             }
         }
     }

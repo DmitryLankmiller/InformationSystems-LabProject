@@ -84,6 +84,17 @@ public class ImportHistoryService {
         return em.find(ImportCityHistory.class, historyId, LockModeType.PESSIMISTIC_WRITE);
     }
 
+    @Transactional
+    public String findRunningObjectKey(int historyId) {
+        return em.createQuery("""
+            SELECT h.objectKey FROM ImportCityHistory h
+            WHERE h.id = :id AND h.importStatus = :running AND h.sagaPending = true
+            """, String.class)
+            .setParameter("id", historyId)
+            .setParameter("running", ImportStatus.RUNNING)
+            .getSingleResultOrNull();
+    }
+
     @Transactional(TxType.REQUIRES_NEW)
     public String markFailed(int historyId, String errorMsg) {
         return prepareCleanup(lockImport(historyId), errorMsg);
@@ -94,7 +105,7 @@ public class ImportHistoryService {
         return em.createQuery("""
             SELECT h.id FROM ImportCityHistory h
             WHERE h.sagaPending = true AND (h.importStatus = :failed OR
-                (h.importStatus = :running AND h.importDate < local datetime - 2 minute))
+                (h.importStatus = :running AND h.importDate < local datetime - 20 second))
             ORDER BY h.id
             """, Integer.class)
             .setParameter("failed", ImportStatus.FAILED)

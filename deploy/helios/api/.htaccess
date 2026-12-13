@@ -4,8 +4,9 @@
 
 RewriteEngine On
 RewriteBase /~s373305/is/api/
+RewriteRule ^\.payara-port(?:\.|$) - [F,END]
 
-# Preserve Basic Auth when PHP runs through CGI/FastCGI.
+# Preserve Authorization when PHP runs through CGI/FastCGI.
 RewriteCond %{HTTP:Authorization} .
 RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 

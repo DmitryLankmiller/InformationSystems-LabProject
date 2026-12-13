@@ -1,8 +1,7 @@
 <?php
 
-// These paths must match frontend-prototyp/.env.helios and Payara's --port.
+// Keep this path in sync with frontend-prototyp/.env.helios.
 $publicPrefix = '/~s373305/is/api/';
-$upstream = 'http://127.0.0.1:18080/api/';
 
 function fail($status, $message)
 {
@@ -32,6 +31,13 @@ do {
     }
 } while ($pathToCheck !== $previousPath);
 
+$port = filter_var(trim((string) @file_get_contents(__DIR__ . '/.payara-port')), FILTER_VALIDATE_INT, [
+    'options' => ['min_range' => 1, 'max_range' => 65535],
+]);
+if ($port === false) {
+    fail(502, 'Сервер приложения недоступен.');
+}
+$upstream = "http://127.0.0.1:$port/api/";
 $query = $_SERVER['QUERY_STRING'] ?? '';
 $url = $upstream . $resource . ($query !== '' ? '?' . $query : '');
 $incoming = array_change_key_case(getallheaders(), CASE_LOWER);
