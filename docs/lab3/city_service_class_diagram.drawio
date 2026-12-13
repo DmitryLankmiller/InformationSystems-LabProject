@@ -1,0 +1,872 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.2.2 Chrome/134.0.6998.178 Electron/35.1.2 Safari/537.36" compressed="false" version="26.2.2">
+  <diagram id="plantuml-import" name="Page-1">
+    <mxGraphModel dx="1392" dy="4099" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3600" pageHeight="5500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="_tbDmmVzmUqc_2wgqpRk-5053" value="&lt;span style=&quot;font-size: 18px; text-wrap-mode: nowrap;&quot;&gt;Entities&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=80;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#fad7ac;strokeColor=#b46504;" vertex="1" parent="1">
+          <mxGeometry x="2120" y="1085" width="430" height="705" as="geometry" />
+        </mxCell>
+        <mxCell id="_tbDmmVzmUqc_2wgqpRk-5052" value="&lt;span style=&quot;font-size: 18px; text-wrap-mode: nowrap;&quot;&gt;Repositories / Managers&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=80;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="1487" y="1085" width="573" height="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="_tbDmmVzmUqc_2wgqpRk-5051" value="&lt;span style=&quot;font-size: 18px; text-wrap-mode: nowrap;&quot;&gt;Services&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=80;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="710" y="1075" width="660" height="1085" as="geometry" />
+        </mxCell>
+        <mxCell id="_tbDmmVzmUqc_2wgqpRk-5049" value="&lt;span style=&quot;font-size: 18px; text-wrap-mode: nowrap;&quot;&gt;Infrastructure / Errors&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=80;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;whiteSpace=wrap;labelPosition=center;verticalLabelPosition=top;align=left;verticalAlign=bottom;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#fad9d5;strokeColor=#ae4132;" vertex="1" parent="1">
+          <mxGeometry x="1520" width="840" height="860" as="geometry" />
+        </mxCell>
+        <mxCell id="_tbDmmVzmUqc_2wgqpRk-5041" value="&lt;span style=&quot;font-size: 18px; text-wrap-mode: nowrap;&quot;&gt;Resources / API&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=80;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1080" width="600" height="970" as="geometry" />
+        </mxCell>
+        <mxCell id="_tbDmmVzmUqc_2wgqpRk-5037" value="&lt;span style=&quot;font-size: 18px; text-wrap-mode: nowrap;&quot;&gt;DTOs&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=80;tabHeight=30;tabPosition=left;html=1;boundedLbl=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="10" width="1430" height="980" as="geometry" />
+        </mxCell>
+        <mxCell id="2" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;HumanDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-id: int&lt;br/&gt;-name: String&lt;br/&gt;-birthday: java.time.ZonedDateTime&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+{static} from(human: Human): HumanDto&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="702" y="234" width="276" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;PageResponse&amp;lt;T&amp;gt;&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;~page: int&lt;br/&gt;~size: int&lt;br/&gt;~hasNext: boolean&lt;br/&gt;~totalPages: long&lt;br/&gt;~totalElements: long&lt;br/&gt;~content: List&amp;lt;T&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="1120" y="780" width="250" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CoordianatesDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-id: int&lt;br/&gt;-x: Integer&lt;br/&gt;-y: Float&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+{static} from(coordinates: Coordinates): CoordianatesDto&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="569" y="66" width="409" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CityDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-id: long&lt;br/&gt;-name: String&lt;br/&gt;-coordinates: CoordianatesDto&lt;br/&gt;-creationDate: java.time.LocalDateTime&lt;br/&gt;-area: float&lt;br/&gt;-population: int&lt;br/&gt;-establishmentDate: java.time.ZonedDateTime&lt;br/&gt;-capital: Boolean&lt;br/&gt;-metersAboveSeaLevel: Double&lt;br/&gt;-telephoneCode: Long&lt;br/&gt;-climate: Climate&lt;br/&gt;-standardOfLiving: StandardOfLiving&lt;br/&gt;-governor: HumanDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+{static} from(city: City): CityDto&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="1040" y="50" width="311" height="336" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;ErrorDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;~code: ErrorCodes&lt;br/&gt;~message: String&lt;br/&gt;~details: List&amp;lt;Details&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFE7DF;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="30" y="161" width="250" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;Details&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;~field: String&lt;br/&gt;~message: String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFE7DF;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="30" y="50" width="250" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;UpdateCoordinatesDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-x: Integer&lt;br/&gt;-y: Float&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="390" y="380" width="250" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CreateHumanDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-name: String&lt;br/&gt;-birthday: java.time.ZonedDateTime&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F0FFE8;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="1027" y="632" width="250" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CreateCoordinatesDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-x: Integer&lt;br/&gt;-y: Float&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F0FFE8;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="1027" y="475" width="250" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;UpdateHumanDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-name: String&lt;br/&gt;-birthday: java.time.ZonedDateTime&lt;br/&gt;-annulateBirthday: Boolean&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-isNotBlankFieldsValid(): boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="250" y="800" width="250" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;UpdateCityDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-name: String&lt;br/&gt;-coordinates: UpdateCoordinatesDto&lt;br/&gt;-area: Float&lt;br/&gt;-population: Integer&lt;br/&gt;-establishmentDate: java.time.ZonedDateTime&lt;br/&gt;-annulateEstablishmentDate: Boolean&lt;br/&gt;-capital: Boolean&lt;br/&gt;-metersAboveSeaLevel: Double&lt;br/&gt;-annulateMetersAboveSeaLevel: Boolean&lt;br/&gt;-telephoneCode: Long&lt;br/&gt;-annulateTelephoneCode: Boolean&lt;br/&gt;-climate: Climate&lt;br/&gt;-annulateClimate: Boolean&lt;br/&gt;-standardOfLiving: StandardOfLiving&lt;br/&gt;-annulateStandardOfLiving: Boolean&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-isNotBlankFieldsValid(): boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="40" y="380" width="311" height="376" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CreateCityDto&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-name: String&lt;br/&gt;-coordinates: CreateCoordinatesDto&lt;br/&gt;-area: float&lt;br/&gt;-population: int&lt;br/&gt;-establishmentDate: java.time.ZonedDateTime&lt;br/&gt;-capital: Boolean&lt;br/&gt;-metersAboveSeaLevel: Double&lt;br/&gt;-telephoneCode: Long&lt;br/&gt;-climate: Climate&lt;br/&gt;-standardOfLiving: StandardOfLiving&lt;br/&gt;-governor: CreateHumanDto&lt;br/&gt;-governorId: Integer&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-isGovernorProvided(): boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F0FFE8;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="685" y="450" width="311" height="316" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CoordinatesService&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;~repository: CoordinatesRepository&lt;br/&gt;-patchManager: PatchManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+getCoordinatesById(id: int): Coordinates&lt;br/&gt;+createCoordinates(dto: CreateCoordinatesDto): Coordinates&lt;br/&gt;+updateCoordinatesById(id: int, dto: UpdateCoordinatesDto): Coordinates&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#10739e;" parent="1" vertex="1">
+          <mxGeometry x="770" y="1539" width="507" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;HumanService&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;~repository: HumanRepository&lt;br/&gt;-patchManager: PatchManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+getHumanById(id: int): Human&lt;br/&gt;+createHuman(dto: CreateHumanDto): Human&lt;br/&gt;+updateHumanById(id: int, dto: UpdateHumanDto): Human&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#10739e;" parent="1" vertex="1">
+          <mxGeometry x="770" y="1750" width="381" height="156" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CityService&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-{static} ORDER_FIELDS: Set&amp;lt;String&amp;gt;&lt;br/&gt;-repository: CityRepository&lt;br/&gt;-coordinatesService: CoordinatesService&lt;br/&gt;-humanService: HumanService&lt;br/&gt;-searchRepository: CitySearchRepository&lt;br/&gt;-patchManager: PatchManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+createCity(dto: CreateCityDto): City&lt;br/&gt;+getCityById(id: long): City&lt;br/&gt;+deleteCityById(id: long): boolean&lt;br/&gt;+updateCityById(id: long, dto: UpdateCityDto): City&lt;br/&gt;-prepareFilterParam(filter: String): String&lt;br/&gt;-prepareSortField(fieldName: String): CitySortField&lt;br/&gt;-prepareOrder(sort: String): List&amp;lt;SortRule&amp;gt;&lt;br/&gt;+getCities(page: int, size: int, nameFilter: String, governorNameFilter: String, sort: String): PageResponse&amp;lt;City&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#10739e;" parent="1" vertex="1">
+          <mxGeometry x="770" y="1130" width="520" height="354" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;SpecialFunctionsService&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-manager: SpecialFunctionsManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+selectCityByMinTelephoneCode(): City&lt;br/&gt;+getCitiesCountBySeaLevel(metersAboveSeaLevel: double): Long&lt;br/&gt;+getCitiesWhereMetersAboveSeaLevelIsHigherThan(metersAboveSeaLevel: double): List&amp;lt;City&amp;gt;&lt;br/&gt;+calculateDistToSmallestCity(): Double&lt;br/&gt;+calculateDistToBiggestCity(x0: double, y0: double, z0: double): Double&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#EDECFF;strokeColor=#10739e;" parent="1" vertex="1">
+          <mxGeometry x="770" y="1961" width="520" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;ConstraintViolationMapper&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+toResponse(exception: ConstraintViolationException): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFBDD1;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1580" y="70" width="444" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;BadRequestMapper&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+toResponse(exception: BadRequestException): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFBDD1;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1580" y="205" width="381" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;NothingToDeleteException&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFC1C1;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="2030" y="475" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;ProcessingMapper&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+toResponse(exception: ProcessingException): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFBDD1;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1580" y="340" width="381" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;NothingToDeleteMapper&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+toResponse(exception: NothingToDeleteException): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFBDD1;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1580" y="475" width="416" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;NoSuchElementMapper&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+toResponse(exception: NoSuchElementException): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFBDD1;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1580" y="610" width="402" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;PatchManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+applyPatch(src: Object, target: Object): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DDDEFA;strokeColor=#b46504;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="1850" width="332" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CityResource&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-service: CityService&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+getCityById(id: long): Response&lt;br/&gt;+createCity(dto: CreateCityDto, uriInfo: UriInfo): Response&lt;br/&gt;+deleteCityById(id: long): Response&lt;br/&gt;+updateCityById(id: long, dto: UpdateCityDto): Response&lt;br/&gt;+getCities(page: int, size: int, nameFilter: String, governorNameFilter: String, sort: String): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F3FFF2;strokeColor=#82b366;fillStyle=auto;" parent="1" vertex="1">
+          <mxGeometry x="80" y="1130" width="520" height="194" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;HelloWorldResource&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+helloWorld(): String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F3FFF2;strokeColor=#82b366;fillStyle=auto;" parent="1" vertex="1">
+          <mxGeometry x="80" y="1610" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;HealthResource&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-em: EntityManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+healthCheck(): StatusObject&lt;br/&gt;+dbCheck(): StatusObject&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F3FFF2;strokeColor=#82B366;fillStyle=auto;" parent="1" vertex="1">
+          <mxGeometry x="80" y="1745" width="250" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;SpecialFunctionsResource&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-service: SpecialFunctionsService&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+minTelephoneCode(): Response&lt;br/&gt;+countBySeaLevel(meters: double): Response&lt;br/&gt;+citiesHigher(meters: double): Response&lt;br/&gt;+calculateDistToSmallest(): Response&lt;br/&gt;+calculateDistToBiggest(x0: double, y0: double, z0: double): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F3FFF2;strokeColor=#82b366;fillStyle=auto;" parent="1" vertex="1">
+          <mxGeometry x="80" y="1379" width="493" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CorsFilter&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+filter(requestContext: ContainerRequestContext, responseContext: ContainerResponseContext): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F2FFFB;strokeColor=#82B366;" parent="1" vertex="1">
+          <mxGeometry x="80" y="1916" width="520" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;&lt;div style=&#39;font-weight:normal;font-size:11px;&#39;&gt;«interface»&lt;/div&gt;CityRepository&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;~existsById(id: long): boolean&lt;br/&gt;~findCities(namePattern: String, governorNamePattern: String, order: Order&amp;lt;City&amp;gt;, pageRequest: PageRequest): Page&amp;lt;City&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;dashed=1;fillColor=#FFFBDD;strokeColor=#b46504;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="1130" width="520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;SpecialFunctionsManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-em: EntityManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+selectAnyCityWithMinTelephoneCode(): City&lt;br/&gt;+getCitiesCountByMetersAboveSeaLevel(metersAboveSeaLevel: double): Long&lt;br/&gt;+getCitiesWhereMetersAboveSeaLevelIsHigherThan(metersAboveSeaLevel: double): List&amp;lt;City&amp;gt;&lt;br/&gt;+calculateDistFromStartToSmallestCity(): Double&lt;br/&gt;+calculateDistToBiggestCity(x0: double, y0: double, z0: double): Double&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF7FF;strokeColor=#b46504;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="1961" width="520" height="176" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;&lt;div style=&#39;font-weight:normal;font-size:11px;&#39;&gt;«interface»&lt;/div&gt;HumanRepository&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;dashed=1;fillColor=#FFFBDD;strokeColor=#b46504;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="1740" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;&lt;div style=&#39;font-weight:normal;font-size:11px;&#39;&gt;«interface»&lt;/div&gt;CoordinatesRepository&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;dashed=1;fillColor=#FFFBDD;strokeColor=#b46504;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="1550" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;CitySearchRepository&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-em: EntityManager&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+search(namePattern: String, governorNamePattern: String, sorting: List&amp;lt;SortRule&amp;gt;, page: int, size: int): SearchPage&amp;lt;City&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F1F9FA;strokeColor=#b46504;" parent="1" vertex="1">
+          <mxGeometry x="1520" y="1287" width="520" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;City&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-id: long&lt;br/&gt;-name: String&lt;br/&gt;-coordinates: Coordinates&lt;br/&gt;-creationDate: java.time.LocalDateTime&lt;br/&gt;-area: float&lt;br/&gt;-population: int&lt;br/&gt;-establishmentDate: java.time.ZonedDateTime&lt;br/&gt;-capital: Boolean&lt;br/&gt;-metersAboveSeaLevel: Double&lt;br/&gt;-telephoneCode: Long&lt;br/&gt;-climate: Climate&lt;br/&gt;-standardOfLiving: StandardOfLiving&lt;br/&gt;-governor: Human&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="2150" y="1130" width="311" height="304" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;Coordinates&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-id: int&lt;br/&gt;-x: Integer&lt;br/&gt;-y: Float&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="2150" y="1489" width="250" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;Human&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;-id: int&lt;br/&gt;-name: String&lt;br/&gt;-birthday: java.time.ZonedDateTime&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#d79b00;" parent="1" vertex="1">
+          <mxGeometry x="2150" y="1648" width="250" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;ZonedDateTimeConverter&lt;/div&gt;&lt;hr style=&#39;border:0;border-top:1px solid #666;margin:6px 0;&#39;/&gt;&lt;div style=&#39;font-family:monospace;font-size:12px;line-height:1.45;&#39;&gt;+convertToDatabaseColumn(attribute: ZonedDateTime): Timestamp&lt;br/&gt;+convertToEntityAttribute(dbData: Timestamp): ZonedDateTime&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F6C3F8;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="1580" y="740" width="437" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="&lt;div style=&#39;text-align:center;font-weight:bold;font-size:14px;&#39;&gt;ApplicationConfig&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFEEC1;strokeColor=#b85450;" parent="1" vertex="1">
+          <mxGeometry x="2060" y="72" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="5000" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="2" target="37" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="540" y="270" />
+              <mxPoint x="540" y="-60" />
+              <mxPoint x="2610" y="-60" />
+              <mxPoint x="2610" y="1710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5001" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="4" target="36" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="774" y="-50" />
+              <mxPoint x="2590" y="-50" />
+              <mxPoint x="2590" y="1560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5002" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" parent="1" source="5" target="4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5003" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;exitX=0;exitY=0.75;exitDx=0;exitDy=0;" parent="1" source="5" target="2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5004" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="5" target="35" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1196" y="-40" />
+              <mxPoint x="2570" y="-40" />
+              <mxPoint x="2570" y="1282" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5005" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=0;endArrow=none;" parent="1" source="6" target="7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5006" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="12" target="8" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="440" />
+              <mxPoint x="370" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5007" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;exitX=0.996;exitY=0.214;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="13" target="10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5008" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1.002;exitY=0.71;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="13" target="9" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="700" as="sourcePoint" />
+            <mxPoint x="920" y="700" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5009" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="14" target="33" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1500" y="1580" />
+              <mxPoint x="1500" y="1580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5010" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="14" target="24" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="1600" />
+              <mxPoint x="1410" y="1890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5011" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;jumpStyle=arc;" parent="1" source="14" target="36" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1345" y="1617" />
+              <mxPoint x="1345" y="2240" />
+              <mxPoint x="2080" y="2240" />
+              <mxPoint x="2080" y="1541" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5012" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="14" target="10" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="1560" />
+              <mxPoint x="690" y="1040" />
+              <mxPoint x="1410" y="1040" />
+              <mxPoint x="1410" y="517" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5013" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="14" target="8" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="1560" />
+              <mxPoint x="690" y="1040" />
+              <mxPoint x="1410" y="1040" />
+              <mxPoint x="1410" y="422" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5014" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="15" target="32" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1510" y="1800" />
+              <mxPoint x="1510" y="1800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5015" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="15" target="24" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="1820" />
+              <mxPoint x="1410" y="1890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5016" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="15" target="37" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1338" y="1870" />
+              <mxPoint x="1338" y="2250" />
+              <mxPoint x="2090" y="2250" />
+              <mxPoint x="2090" y="1700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5017" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;entryX=0.056;entryY=1.023;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;" parent="1" source="15" target="9" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="1870" />
+              <mxPoint x="670" y="860" />
+              <mxPoint x="1041" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5018" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="15" target="11" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="670" y="1870" />
+              <mxPoint x="670" y="1030" />
+              <mxPoint x="375" y="1030" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5019" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="16" target="30" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1350" y="1181" />
+              <mxPoint x="1350" y="1181" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5020" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="16" target="14" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="1500" />
+              <mxPoint x="800" y="1500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5021" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="16" target="15" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="1430" />
+              <mxPoint x="740" y="1828" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5022" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="16" target="34" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1470" y="1210" />
+              <mxPoint x="1470" y="1344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5023" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="16" target="24" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="1240" />
+              <mxPoint x="1410" y="1890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5024" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;jumpStyle=arc;" parent="1" source="16" target="13" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="810" />
+              <mxPoint x="790" y="810" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5025" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="16" target="35" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1353" y="1470" />
+              <mxPoint x="1353" y="2230" />
+              <mxPoint x="2070" y="2230" />
+              <mxPoint x="2070" y="1282" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5026" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;jumpStyle=arc;" parent="1" source="16" target="12" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="810" />
+              <mxPoint x="550" y="810" />
+              <mxPoint x="550" y="568" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5027" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;jumpStyle=arc;" parent="1" source="16" target="3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="920" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5028" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="17" target="31" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5029" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;jumpStyle=arc;" parent="1" source="17" target="35" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1330" y="2120" />
+              <mxPoint x="1330" y="2260" />
+              <mxPoint x="2500" y="2260" />
+              <mxPoint x="2500" y="1390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5030" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="22" target="20" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="5031" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="25" target="16" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="1227" />
+              <mxPoint x="650" y="1307" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5032" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="25" target="13" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="780" />
+              <mxPoint x="520" y="780" />
+              <mxPoint x="520" y="608" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5033" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" parent="1" source="25" target="12" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="980" />
+              <mxPoint x="170" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5034" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="28" target="17" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="1467" />
+              <mxPoint x="660" y="2049" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5035" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;jumpStyle=arc;" parent="1" source="31" target="35" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2490" y="2049" />
+              <mxPoint x="2490" y="1400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5036" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="35" target="36" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2180" y="1460" />
+              <mxPoint x="2180" y="1460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5037" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=1;endArrow=none;" parent="1" source="35" target="37" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2130" y="1420" />
+              <mxPoint x="2130" y="1670" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-group-resources" value="&lt;span style=&quot;font-size:18px&quot;&gt;Resources / API / Security — ЛР2&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2440" width="600" height="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-group-services" value="&lt;span style=&quot;font-size:18px&quot;&gt;Services — ЛР2&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="710" y="2440" width="660" height="1800" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-group-repositories" value="&lt;span style=&quot;font-size:18px&quot;&gt;Repositories — ЛР2&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1487" y="2440" width="573" height="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-group-entities" value="&lt;span style=&quot;font-size:18px&quot;&gt;Entities / Enums — ЛР2&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#fad7ac;strokeColor=#b46504;" vertex="1" parent="1">
+          <mxGeometry x="2120" y="2440" width="430" height="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-group-dtos" value="&lt;span style=&quot;font-size:18px&quot;&gt;DTOs / CSV Parser — ЛР2&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="2700" y="2440" width="660" height="1680" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-group-errors" value="&lt;span style=&quot;font-size:18px&quot;&gt;Exceptions — ЛР2&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="1487" y="3660" width="573" height="600" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-title" value="&lt;b&gt;Лабораторная работа 2&lt;/b&gt;&lt;br/&gt;Все добавленные классы и перечисления помечены (new)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fillColor=none;strokeColor=none;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="2340" width="3330" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-1" value="userService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-AuthResource" target="lab2-UserService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-2" value="userService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-BasicAuthFilter" target="lab2-UserService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="3355" />
+              <mxPoint x="650" y="2700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-3" value="importService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityResource" target="lab2-ImportCityService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-4" value="historyService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityResource" target="lab2-ImportHistoryService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="3048" />
+              <mxPoint x="680" y="3270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-5" value="repository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-UserService" target="lab2-UserRepository">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-6" value="historyService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityService" target="lab2-ImportHistoryService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-7" value="importExecutor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityService" target="lab2-ImportCityExecutor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="3080" />
+              <mxPoint x="740" y="3766" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-8" value="historyRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportHistoryService" target="lab2-ImportCityHistoryRepository">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-9" value="T" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-UserRepository" target="lab2-User">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-10" value="T" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-ImportCityHistoryRepository" target="lab2-ImportCityHistory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-11" value="role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-User" target="lab2-UserRole">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-12" value="importStatus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityHistory" target="lab2-ImportStatus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-13" value="from(User)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-UserDto" target="lab2-User">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2600" y="2797" />
+              <mxPoint x="2600" y="2590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-14" value="role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-UserDto" target="lab2-UserRole">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2630" y="2841" />
+              <mxPoint x="2630" y="2825" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-15" value="from(ImportCityHistory)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-ImportCityHistoryDto" target="lab2-ImportCityHistory">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2600" y="3080" />
+              <mxPoint x="2600" y="3310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-16" value="importStatus" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityHistoryDto" target="lab2-ImportStatus">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2650" y="3140" />
+              <mxPoint x="2650" y="3560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-17" value="parse result" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-ImportCityParser" target="lab2-ImportCityDto">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-edge-18" value="parser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityExecutor" target="lab2-ImportCityParser">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1410" y="3981" />
+              <mxPoint x="1410" y="4330" />
+              <mxPoint x="2680" y="4330" />
+              <mxPoint x="2680" y="3905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-19" value="cityRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.15;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityExecutor" target="30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1440" y="3744" />
+              <mxPoint x="1440" y="1190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-20" value="coordinatesRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityExecutor" target="33">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1455" y="3788" />
+              <mxPoint x="1455" y="1590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-21" value="humanRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityExecutor" target="32">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1470" y="3830" />
+              <mxPoint x="1470" y="1780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-22" value="throws" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-ImportCityService" target="lab2-ImportSubmissionException">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1385" y="3020" />
+              <mxPoint x="1385" y="3975" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-23" value="throws" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-ImportHistoryService" target="lab2-UpdateImportHistoryException">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1425" y="3530" />
+              <mxPoint x="1425" y="4155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-24" value="throws" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-ImportCityExecutor" target="lab2-ImportDataException">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1400" y="3766" />
+              <mxPoint x="1400" y="3780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-25" value="throws" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-ImportCityParser" target="lab2-ImportDataException">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2670" y="3884" />
+              <mxPoint x="2670" y="3630" />
+              <mxPoint x="2090" y="3630" />
+              <mxPoint x="2090" y="3780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-edge-26" value="register(dto)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-AuthResource" target="lab2-RegisterUserDto">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="0" y="2550" />
+              <mxPoint x="0" y="2300" />
+              <mxPoint x="3030" y="2300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab2-AuthResource" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;AuthResource (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- userService: UserService&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ register(dto: RegisterUserDto): Response&lt;br/&gt;+ login(securityContext: SecurityContext): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F3FFF2;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2500" width="520" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportCityResource" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;ImportCityResource (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- {static} LOGGER: Logger&lt;br/&gt;- importService: ImportCityService&lt;br/&gt;- historyService: ImportHistoryService&lt;br/&gt;- securityContext: SecurityContext&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ getImportHistory(page: int, size: int): Response&lt;br/&gt;+ getImportHistoryById(id: Integer): Response&lt;br/&gt;+ acceptImportTask(entityPart: EntityPart): Response&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F3FFF2;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2840" width="520" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-BasicAuthFilter" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«implements ContainerRequestFilter»&lt;/div&gt;BasicAuthFilter (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- userService: UserService&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ filter(request: ContainerRequestContext): void&lt;br/&gt;- unauthorized(request: ContainerRequestContext): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F2FFFB;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="3260" width="520" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-UserService" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;UserService (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- repository: UserRepository&lt;br/&gt;- passwordHash: Pbkdf2PasswordHash&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;~ configurePasswordHash(): void&lt;br/&gt;+ register(dto: RegisterUserDto): Optional&amp;lt;User&amp;gt;&lt;br/&gt;+ authenticate(login: String, password: String): Optional&amp;lt;User&amp;gt;&lt;br/&gt;+ getByLogin(login: String): User&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="770" y="2500" width="570" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportCityService" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;ImportCityService (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- {static} LOGGER: Logger&lt;br/&gt;- executor: ManagedExecutorService&lt;br/&gt;- historyService: ImportHistoryService&lt;br/&gt;- importExecutor: ImportCityExecutor&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ acceptImport(in: InputStream, fileName: String, userLogin: String):&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ImportCityHistory&lt;br/&gt;- importTask(in: InputStream, historyId: int): Runnable&lt;br/&gt;- markFailed(historyId: int, error: Exception): void&lt;br/&gt;- failureMessage(error: Exception): String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="770" y="2840" width="570" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportHistoryService" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;ImportHistoryService (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- historyRepository: ImportCityHistoryRepository&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ getImportHistoryById(id: Integer): ImportCityHistory&lt;br/&gt;+ getImportHistory(page: int, size: int, login: String, admin: boolean):&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;PageResponse&amp;lt;ImportCityHistoryDto&amp;gt;&lt;br/&gt;+ createNewImportHistory(fileName: String, userLogin: String):&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ImportCityHistory&lt;br/&gt;+ markImportHistorySuccess(history: ImportCityHistory, rows: int): void&lt;br/&gt;+ markImportHistorySuccess(historyId: int, rows: int): void&lt;br/&gt;+ markImportHistoryFailed(history: ImportCityHistory, errorMsg: String):&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ImportCityHistory&lt;br/&gt;+ markImportHistoryFailed(historyId: int, errorMsg: String):&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ImportCityHistory&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="770" y="3210" width="570" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportCityExecutor" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;ImportCityExecutor (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- cityRepository: CityRepository&lt;br/&gt;- coordinatesRepository: CoordinatesRepository&lt;br/&gt;- humanRepository: HumanRepository&lt;br/&gt;- parser: ImportCityParser&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ executeImport(in: InputStream, historyId: int): int&lt;br/&gt;- createRawCoordinates(dto: ImportCityDto): Coordinates&lt;br/&gt;- getOrCreateRawHuman(dto: ImportCityDto, record: int): Human&lt;br/&gt;- createRawCity(dto: ImportCityDto): City&lt;br/&gt;- validationMessage(violation: ConstraintViolation&amp;lt;?&amp;gt;): String&lt;br/&gt;- csvColumn(property: String): String&lt;br/&gt;- csvMessage(exception: JacksonException): String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="770" y="3680" width="570" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-UserRepository" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«interface»&lt;/div&gt;UserRepository (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;extends CrudRepository&amp;lt;User, Integer&amp;gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ findByLogin(login: String): Optional&amp;lt;User&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF7E8;strokeColor=#333333;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="2500" width="520" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportCityHistoryRepository" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«interface»&lt;/div&gt;ImportCityHistoryRepository (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;extends CrudRepository&amp;lt;ImportCityHistory, Integer&amp;gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ findByUserLogin(login: String, pageRequest: PageRequest, order:&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Order&amp;lt;ImportCityHistory&amp;gt;): Page&amp;lt;ImportCityHistory&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF7E8;strokeColor=#333333;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="3260" width="520" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-User" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«entity»&lt;/div&gt;User (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- id: int&lt;br/&gt;- login: String&lt;br/&gt;- passwordHash: String&lt;br/&gt;- role: UserRole&lt;br/&gt;- createdDate: LocalDateTime&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="2500" width="350" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-UserRole" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«enumeration»&lt;/div&gt;UserRole (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;USER&lt;br/&gt;ADMIN&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="2770" width="350" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportCityHistory" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«entity»&lt;/div&gt;ImportCityHistory (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- id: int&lt;br/&gt;- fileName: String&lt;br/&gt;- userLogin: String&lt;br/&gt;- importStatus: ImportStatus&lt;br/&gt;- importDate: LocalDateTime&lt;br/&gt;- importedRowsCount: Integer&lt;br/&gt;- errorMsg: String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="3190" width="350" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportStatus" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«enumeration»&lt;/div&gt;ImportStatus (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;SUCCESS&lt;br/&gt;FAILED&lt;br/&gt;RUNNING&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="3500" width="350" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-RegisterUserDto" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;RegisterUserDto (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- login: String&lt;br/&gt;- password: String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2730" y="2500" width="600" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-UserDto" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;UserDto (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- id: int&lt;br/&gt;- login: String&lt;br/&gt;- role: UserRole&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ {static} from(user: User): UserDto&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2730" y="2710" width="600" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportCityHistoryDto" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;ImportCityHistoryDto (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- id: int&lt;br/&gt;- fileName: String&lt;br/&gt;- userLogin: String&lt;br/&gt;- importStatus: ImportStatus&lt;br/&gt;- importDate: LocalDateTime&lt;br/&gt;- importedRowsCount: Integer&lt;br/&gt;- errorMsg: String&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ {static} from(e: ImportCityHistory): ImportCityHistoryDto&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2730" y="2960" width="600" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportCityDto" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;ImportCityDto (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- name: String&lt;br/&gt;- coordinatesX: Integer&lt;br/&gt;- coordinatesY: Float&lt;br/&gt;- area: Float&lt;br/&gt;- population: Integer&lt;br/&gt;- establishmentDate: ZonedDateTime&lt;br/&gt;- capital: Boolean&lt;br/&gt;- metersAboveSeaLevel: Double&lt;br/&gt;- telephoneCode: Long&lt;br/&gt;- climate: Climate&lt;br/&gt;- standardOfLiving: StandardOfLiving&lt;br/&gt;- governorId: Integer&lt;br/&gt;- governorName: String&lt;br/&gt;- governorBirthday: ZonedDateTime&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- isGovernorProvided(): boolean&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2730" y="3300" width="600" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportCityParser" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;ImportCityParser (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- {final} mapper: CsvMapper&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ ImportCityParser()&lt;br/&gt;+ parseInputCsv(inputCsv: InputStream): List&amp;lt;ImportCityDto&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F0FFE8;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2730" y="3800" width="600" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportDataException" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«extends RuntimeException»&lt;/div&gt;ImportDataException (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ ImportDataException(message: String)&lt;br/&gt;+ ImportDataException(message: String, cause: Throwable)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFC1C1;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="3710" width="520" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-ImportSubmissionException" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«extends RuntimeException»&lt;/div&gt;ImportSubmissionException (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ ImportSubmissionException(cause: Exception)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFC1C1;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="3920" width="520" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lab2-UpdateImportHistoryException" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«extends RuntimeException»&lt;/div&gt;UpdateImportHistoryException (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ UpdateImportHistoryException(message: String, cause: Throwable)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFC1C1;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="4100" width="520" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-group-security" value="&lt;span style=&quot;font-size:18px&quot;&gt;Security — ЛР3&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="30" y="4510" width="600" height="900" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-group-services" value="&lt;span style=&quot;font-size:18px&quot;&gt;Services — ЛР3&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="710" y="4510" width="660" height="650" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-group-repositories" value="&lt;span style=&quot;font-size:18px&quot;&gt;Repositories — ЛР3&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1487" y="4510" width="573" height="245" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-group-cache" value="&lt;span style=&quot;font-size:18px&quot;&gt;L2 Cache — ЛР3&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#fad7ac;strokeColor=#b46504;" vertex="1" parent="1">
+          <mxGeometry x="2120" y="4510" width="430" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-group-dtos" value="&lt;span style=&quot;font-size:18px&quot;&gt;DTOs — ЛР3&lt;/span&gt;" style="shape=folder;fontStyle=1;tabWidth=100;tabHeight=30;tabPosition=left;html=1;whiteSpace=wrap;align=left;labelPosition=center;verticalLabelPosition=top;verticalAlign=bottom;connectable=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="2700" y="4510" width="660" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-title" value="&lt;b&gt;Лабораторная работа 3&lt;/b&gt;&lt;br/&gt;Добавленные классы, записи и аннотации помечены (new)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontSize=20;fillColor=none;strokeColor=none;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="4400" width="3330" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-JwtAuthFilter" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«implements ContainerRequestFilter»&lt;/div&gt;JwtAuthFilter (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- jwtService: JwtService&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ filter(request: ContainerRequestContext): void&lt;br/&gt;- unauthorized(request: ContainerRequestContext): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F2FFFB;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="4570" width="520" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-JwtService" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;JwtService (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- signer: MACSigner&lt;br/&gt;- verifier: MACVerifier&lt;br/&gt;- claimsVerifier: DefaultJWTClaimsVerifier&amp;lt;?&amp;gt;&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;~ initialize(): void&lt;br/&gt;+ issue(user: User): String&lt;br/&gt;~ verify(token: String): Optional&amp;lt;Identity&amp;gt;&lt;br/&gt;- signingKey(): byte[]&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F2FFFB;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="4860" width="520" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-JwtService.Identity" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«record»&lt;/div&gt;JwtService.Identity (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- login: String&lt;br/&gt;- role: UserRole&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#F2FFFB;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="80" y="5230" width="520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-ObjectStorageService" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;ObjectStorageService (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- client: S3Client&lt;br/&gt;- bucket: String&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;~ initialize(): void&lt;br/&gt;+ upload(key: String, content: InputStream,&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;contentLength: long, contentType: String): void&lt;br/&gt;+ download(key: String): InputStream&lt;br/&gt;+ delete(key: String): void&lt;br/&gt;~ close(): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="770" y="4570" width="570" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-ImportRecoveryTimer" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«EJB singleton»&lt;/div&gt;ImportRecoveryTimer (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- {static} LOGGER: Logger&lt;br/&gt;- importService: ImportCityService&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ retryPendingCleanups(): void&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#ECF1FF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="770" y="4940" width="570" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-HumanLookupRepository" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;HumanLookupRepository (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- em: EntityManager&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ findById(id: int): Optional&amp;lt;Human&amp;gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF7E8;strokeColor=#333333;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="4570" width="520" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-L2CacheLoggingInterceptor" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«interceptor»&lt;/div&gt;L2CacheLoggingInterceptor (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- {static} LOGGER: Logger&lt;br/&gt;- {static} ENABLED: boolean&lt;br/&gt;- entityManagerFactory: EntityManagerFactory&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;+ logCacheStatistics(context: InvocationContext):&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Object&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="4570" width="370" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-LogL2Cache" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;&lt;div style=&quot;font-weight:normal;font-size:11px;&quot;&gt;«annotation»&lt;/div&gt;LogL2Cache (new)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#FFF9E3;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2150" y="4910" width="370" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-LoginUserDto" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;LoginUserDto (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- login: String&lt;br/&gt;- password: String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2730" y="4570" width="600" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-AuthSessionDto" value="&lt;div style=&quot;text-align:center;font-weight:bold;font-size:14px;&quot;&gt;AuthSessionDto (new)&lt;/div&gt;&lt;hr style=&quot;border:0;border-top:1px solid #666;margin:6px 0;&quot;/&gt;&lt;div style=&quot;font-family:monospace;font-size:12px;line-height:1.45;&quot;&gt;- user: UserDto&lt;br/&gt;- accessToken: String&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;strokeWidth=1.5;shadow=0;fillColor=#DBEEFF;strokeColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="2730" y="4840" width="600" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-edge-1" value="jwtService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab3-JwtAuthFilter" target="lab3-JwtService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-edge-2" value="verify(token)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab3-JwtService" target="lab3-JwtService.Identity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-edge-3" value="jwtService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.29;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-AuthResource" target="lab3-JwtService">
+          <mxGeometry relative="1" as="geometry" x="0.81">
+            <Array as="points">
+              <mxPoint x="12" y="2580" />
+              <mxPoint x="12" y="4927" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-4" value="login(dto)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.65;exitDx=0;exitDy=0;entryX=0.44;entryY=0;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-AuthResource" target="lab3-LoginUserDto">
+          <mxGeometry relative="1" as="geometry" x="0.93">
+            <Array as="points">
+              <mxPoint x="26" y="2630" />
+              <mxPoint x="26" y="4355" />
+              <mxPoint x="2994" y="4355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-5" value="session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.46;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-AuthResource" target="lab3-AuthSessionDto">
+          <mxGeometry relative="1" as="geometry" x="0.97">
+            <Array as="points">
+              <mxPoint x="647" y="2660" />
+              <mxPoint x="647" y="4370" />
+              <mxPoint x="3405" y="4370" />
+              <mxPoint x="3405" y="4900" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-6" value="issue(user)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.36;exitDx=0;exitDy=0;entryX=1;entryY=0.36;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab3-JwtService" target="lab2-User">
+          <mxGeometry relative="1" as="geometry" x="0.91">
+            <Array as="points">
+              <mxPoint x="657" y="4943" />
+              <mxPoint x="657" y="4385" />
+              <mxPoint x="2588" y="4385" />
+              <mxPoint x="2588" y="2565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-7" value="role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.55;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab3-JwtService.Identity" target="lab2-UserRole">
+          <mxGeometry relative="1" as="geometry" x="0.88">
+            <Array as="points">
+              <mxPoint x="687" y="5296" />
+              <mxPoint x="687" y="4395" />
+              <mxPoint x="2573" y="4395" />
+              <mxPoint x="2573" y="2803" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-8" value="user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.26;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab3-AuthSessionDto" target="lab2-UserDto">
+          <mxGeometry relative="1" as="geometry" x="0.85">
+            <Array as="points">
+              <mxPoint x="3377" y="4874" />
+              <mxPoint x="3377" y="2754" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-9" value="storage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityResource" target="lab3-ObjectStorageService">
+          <mxGeometry relative="1" as="geometry" x="0.91">
+            <Array as="points">
+              <mxPoint x="670" y="3009" />
+              <mxPoint x="670" y="4636" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-10" value="storage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.69;exitDx=0;exitDy=0;entryX=1;entryY=0.51;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityService" target="lab3-ObjectStorageService">
+          <mxGeometry relative="1" as="geometry" x="0.84">
+            <Array as="points">
+              <mxPoint x="1355" y="3047" />
+              <mxPoint x="1355" y="4682" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-11" value="importService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.52;exitDx=0;exitDy=0;entryX=0;entryY=0.68;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab3-ImportRecoveryTimer" target="lab2-ImportCityService">
+          <mxGeometry relative="1" as="geometry" x="-0.78">
+            <Array as="points">
+              <mxPoint x="723" y="5018" />
+              <mxPoint x="723" y="3044" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-12" value="historyService" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.53;exitY=0;exitDx=0;exitDy=0;entryX=0.53;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityExecutor" target="lab2-ImportHistoryService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-edge-13" value="humanLookupRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.56;exitY=1;exitDx=0;exitDy=0;entryX=0.42;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lab2-ImportCityExecutor" target="lab3-HumanLookupRepository">
+          <mxGeometry relative="1" as="geometry" x="-0.17">
+            <Array as="points">
+              <mxPoint x="1089" y="4290" />
+              <mxPoint x="1738" y="4290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-14" value="humanLookupRepository" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.59;exitDx=0;exitDy=0;entryX=0.66;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="15" target="lab3-HumanLookupRepository">
+          <mxGeometry relative="1" as="geometry" x="0.62">
+            <Array as="points">
+              <mxPoint x="1378" y="1842" />
+              <mxPoint x="1378" y="4250" />
+              <mxPoint x="1863" y="4250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-15" value="findById(id)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.29;exitDx=0;exitDy=0;entryX=0;entryY=0.56;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab3-HumanLookupRepository" target="37">
+          <mxGeometry relative="1" as="geometry" x="-0.9">
+            <Array as="points">
+              <mxPoint x="2072" y="4609" />
+              <mxPoint x="2072" y="1706" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-16" value="@LogL2Cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab3-L2CacheLoggingInterceptor" target="lab3-LogL2Cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lab3-edge-17" value="@LogL2Cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.76;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab3-HumanLookupRepository" target="lab3-LogL2Cache">
+          <mxGeometry relative="1" as="geometry" x="0.64">
+            <Array as="points">
+              <mxPoint x="2094" y="4673" />
+              <mxPoint x="2094" y="4955" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-18" value="@LogL2Cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.59;exitDx=0;exitDy=0;entryX=0;entryY=0.27;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="lab2-ImportHistoryService" target="lab3-LogL2Cache">
+          <mxGeometry relative="1" as="geometry" x="-0.86">
+            <Array as="points">
+              <mxPoint x="1366" y="3446" />
+              <mxPoint x="1366" y="4440" />
+              <mxPoint x="2106" y="4440" />
+              <mxPoint x="2106" y="4934" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lab3-edge-19" value="@LogL2Cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;jumpStyle=arc;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.78;entryDx=0;entryDy=0;dashed=1;" edge="1" parent="1" source="34" target="lab3-LogL2Cache">
+          <mxGeometry relative="1" as="geometry" x="-0.89">
+            <Array as="points">
+              <mxPoint x="2081" y="1355" />
+              <mxPoint x="2081" y="4465" />
+              <mxPoint x="2118" y="4465" />
+              <mxPoint x="2118" y="4980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
